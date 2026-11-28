@@ -1,0 +1,26 @@
+# Data
+
+Disiapkan 24 November 2026. Jejak unduhan (URL, ukuran, SHA-256) ada di `manifest.csv`. `raw/` tidak di-commit.
+
+## Sudah ada di `raw/`
+
+| Folder | Isi | Sumber | Lisensi | Catatan |
+|---|---|---|---|---|
+| `desinventar/` | Basis data bencana Indonesia, XML + SHP dalam zip | [DesInventar](https://www.desinventar.net/) | **cek** ketentuan situs | Tahun 1815–2020 di tag tanggal. XML 343 MB, baca bertahap (`iterparse`), jangan sekaligus. Berhenti 2020 |
+| `batas/` | Batas kab/kota 2020, resolusi penuh dan sederhana | [geoBoundaries](https://www.geoboundaries.org/) (asal BPS/OCHA) | CC BY 3.0 IGO | 519 poligon: 5 di antaranya bukan kab/kota (Danau, Danau Toba, Hutan, Waduk Cirata, Wadung Kedungombo). **Tanpa kode wilayah**, hanya nama |
+| `kode-wilayah/` | Kode Kemendagri 2016, 2018, 2020, 2022, 2023, 2025; penduduk; luas | [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah) (commit dikunci) | MIT | Kompilasi pihak ketiga dari Kepmendagri, bukan rilis resmi. 514 kab/kota di versi 2018 sampai 2025. Format SQL; berkas 2016 memakai tanda kutip ganda |
+| `cpc/` | Hujan harian berbasis penakar, 0,5°, jendela Indonesia, 2010–2025 | [NOAA PSL](https://psl.noaa.gov/data/gridded/data.cpc.globalprecip.html) | **cek** syarat kutip | Pembanding independen dari satelit, tetapi kasar dan jaringan penakar Indonesia jarang. Batas hari tiap negara berbeda |
+| `imerg_late/` | IMERG Late V07 harian (`GPM_3IMERGDL`), 0,1°, jendela 94–142 BT, 12 LS–7 LU, satu file per hari UTC | [NASA GES DISC](https://disc.gsfc.nasa.gov/) lewat OPeNDAP, `src/data/unduh_imerg.py` | NASA GES DISC Data Policy: terbuka, wajib sitasi produk + DOI (**cek** DOI di halaman dataset) | Uji 3 hari (2020-01-01 s.d. 03) lolos 28 Nov 2026: dimensi (time, lon, lat) = 1 × 480 × 190, satuan mm/day, tanpa NaN. Hari UTC = 07.00–07.00 WIB. Login Earthdata dari `~/_netrc` (di luar repo). Belum ditarik semua tahun |
+| `dokumen/` | Juklak standar data kejadian dan dampak bencana (BNPB, 2023) | UNFPA Indonesia | dokumen publik | Definisi resmi ambang kejadian dan kelas kerusakan. Nomor dokumennya kosong, jadi pastikan versi final |
+
+## Belum ada, perlu tindakan orang
+
+| Data | Kenapa belum | Langkah |
+|---|---|---|
+| DIBI BNPB (data utama) | Portal menunjukkan tanda peretasan; unduhan otomatis tidak dilakukan | `persiapan/02-unduhan-manual.md` bagian 1 |
+| IMERG Late (2010–2025) dan Final | Akun Earthdata sudah siap; baru uji 3 hari Late | `unduh_imerg.py late 2010-01-01 2025-12-31`, lalu `final 2010-01-01 2025-09-30` |
+| Buku Data Bencana BNPB | Situs melarang robot AI | bagian 3 |
+| Batas + kode BPS (HDX COD) | Server tidak menjawab saat penyiapan | bagian 4 |
+| Stasiun BMKG, ERA5 (opsional) | Butuh akun | bagian 5 |
+
+`processed/` boleh di-commit kalau kecil dan lisensi sumbernya mengizinkan.

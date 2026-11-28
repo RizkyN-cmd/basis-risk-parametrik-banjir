@@ -1,0 +1,19 @@
+# Kamus data
+
+Kolom sumber dibaca dari struktur file atau metadata, bukan dari isi data. Dataset gabungan diisi di Fase 2.
+
+## DIBI (tabel dampak kejadian bencana, menurut metadata portal 24 Nov 2026)
+
+`id`, `dt`, `minggu`, `bulan`, `tahun`, `id_provinsi_sdi`, `provinsi`, `id_kab_sdi`, `kabupaten`, `id_tipe_bencana`, `jenis_bencana`, `kategori_bencana`, `is_bencana`, `jumlah_kejadian`, `meninggal`, `hilang`, `luka_sakit`, `menderita_mengungsi`, `rumah_rusak_berat`, `rumah_rusak_sedang`, `rumah_rusak_ringan`, `rumah_terendam`, `pendidikan_rusak`, `rumah_ibadat_rusak`, `fasyankes_rusak`, `kantor_rusak`, `jembatan_rusak`. Dataset juga memuat `estimasi_kerugian_rumah` (rumus belum diketahui).
+
+## DesInventar (tag `fichas` di XML)
+
+Tanggal `fechano`/`fechames`/`fechadia`; jenis `evento` (termasuk BANJIR dan BANJIR DAN TANAH LONGSOR); wilayah `level0`–`level2`, `name0`–`name2`; dampak `muertos`, `desaparece`, `heridos`, `afectados`, `damnificados`, `evacuados`, `vivdest`, `vivafec`; penanda `hay_*`. Arti persisnya dicek ke tag `diccionario` dan panduan DesInventar. Kolom tambahan khusus Indonesia ada di tag `extension`.
+
+## CPC (`cpc_precip_idn_TAHUN.npz`)
+
+`precip_mm` (hari × lat × lon, hilang = NaN), `lat`, `lon`, `time`, `time_units`.
+
+## Dataset gabungan kabupaten × tanggal
+
+*(Fase 2)*

@@ -1,0 +1,24 @@
+# Python 3.13. Versi belum dikunci; setelah instalasi pertama berhasil jalankan
+# `python -m pip freeze > requirements-lock.txt`.
+numpy
+pandas
+pyarrow
+openpyxl
+requests
+xarray
+h5py
+h5netcdf
+netCDF4
+geopandas
+shapely
+rasterio
+exactextract
+earthaccess
+scipy
+statsmodels
+scikit-learn
+lightgbm
+shap
+matplotlib
+jupyterlab
+pytest

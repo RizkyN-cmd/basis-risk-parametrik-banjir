@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Konteks
+
+Proyek riset dua orang: mengukur **basis risk** pemicu asuransi parametrik banjir di tingkat kab/kota Indonesia, membandingkan tiga tingkat pemicu pada **anggaran bayar yang sama**: T1 ambang hujan sederhana, T2 gabungan (A pemicu ganda, B ambang adaptif), T3 ML penuh (LightGBM), plus regresi logistik sebagai referensi. Status: Fase 0 (keputusan awal), belum ada analisis.
+
+Dokumen internal (tidak di-commit): `RENCANA.md` (rencana lengkap, Fase 0–12), `persiapan/01-analisis-rencana.md` (butir metode A1–A9 yang harus diputuskan, temuan data B1–B9), `persiapan/02-unduhan-manual.md`, `persiapan/03-gerbang-go-no-go.md`, `docs/decisions.md`. Baca dokumen itu sebelum mengerjakan desain atau data.
+
+Aturan induk `PROJECT/CLAUDE.md` tetap berlaku.
+
+## Aturan integritas (mengikat)
+
+- Desain dikunci di `docs/analysis_plan.md` sebelum data uji disentuh; perubahan sesudahnya masuk `docs/deviation_log.md`.
+- Data uji akhir (3 tahun lengkap terakhir) disimpan di file terpisah dan hanya dimuat kode bila `docs/analysis_plan.md` sudah bertanggal dan dikunci; tanggal pembukaannya dicatat di `docs/deviation_log.md`. Tahun uji tidak pernah masuk LOYO, spatial CV, tuning, kalibrasi ambang, atau estimasi λ̂.
+- Data uji akhir dipakai **sekali**. Tidak ada k-fold acak. Ambang T2/T3 (`tau_r`) dari skor **out-of-fold**, bukan in-sample.
+- Maksimal dua varian gabungan. Semua percobaan dicatat, termasuk yang gagal.
+- Angka hasil hanya ditulis kalau keluar dari kode. Hasil negatif dilaporkan.
+- Jangan menghitung jumlah kejadian per kabupaten, kelengkapan isian, atau hubungan hujan–kejadian sebelum `persiapan/03-gerbang-go-no-go.md` terisi dan disepakati. Sebelum itu yang boleh dilihat hanya struktur file, nama kolom, dan rentang tahun.
+- Batas skripsi: proyek ini **tanpa** PIML, kurva kerentanan, loss exceedance berbasis kerugian, atau pricing katastropik penuh.
+- Nada tulisan "mengukur" dan "melengkapi". Tidak mengklaim lebih baik dari produk resmi (parameternya tidak diketahui).
+
+## Data
+
+- `data/raw/` tidak diubah. Setiap file baru dicatat di `data/README.md`; unduhan lewat skrip tercatat otomatis di `data/manifest.csv` (path, ukuran, SHA-256, URL).
+- `data/raw/*` dan `data/interim/*` di-ignore; `data/processed/` boleh di-commit kalau kecil dan lisensinya mengizinkan.
+- **Jangan mengakses dibi.bnpb.go.id secara otomatis** (portal menunjukkan tanda peretasan). DIBI hanya lewat permintaan resmi BNPB atau ekspor manual oleh orang, disimpan di `data/raw/dibi_manual/`, dan dicek silang dengan Buku Data Bencana serta DesInventar.
+- Jangan menulis kredensial di kode. IMERG memakai login NASA Earthdata lewat `earthaccess` (`.netrc`/variabel lingkungan; `.netrc`/`.env` di-ignore).
+- Catatan sumber yang memengaruhi kode: XML DesInventar 343 MB, baca dengan `iterparse`; geoBoundaries tanpa kode wilayah (5 poligon bukan kab/kota); kode Kemendagri dari `cahyadsn/wilayah` (SQL, berkas 2016 memakai kutip ganda); CHIRPS bukan pembanding harian independen. Kolom tiap sumber: `docs/data_dictionary.md`.
+
+## Perintah
+
+Python 3.13 (Anaconda `python` di PATH). Jalankan dari akar repo.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pip freeze > requirements-lock.txt   # setelah instalasi pertama berhasil
+.venv\Scripts\python src/data/unduh_publik.py batas kode     # data terbuka; kelompok: batas, kode, desinventar, juklak, cpc
+.venv\Scripts\python src/data/unduh_imerg.py late 2020-01-01 2020-01-03   # uji 3 hari dulu, periksa, baru semua tahun
+.venv\Scripts\python -m pytest tests                          # satu tes: pytest tests/test_x.py::nama_tes
+```
+
+## Struktur kode
+
+- `src/data/` unduh dan bersihkan; `src/features/`, `src/models/`, `src/evaluation/`, `src/pricing/` sesuai fase (masih kosong). Skrip menemukan akar repo lewat `Path(__file__).resolve().parents[2]`.
+- `notebooks/` diberi nomor per fase (`01_data_audit`, … `09_sensitivity_ablation`); hasil ke `outputs/{tables,figures,models}/`; naskah di `paper/`.
+- Kalibrasi pemicu: per wilayah, ambang dipilih agar expected payout per tahun sama dengan anggaran, dari data pengembangan saja (RENCANA Lampiran B, dikoreksi oleh butir A1–A8). Tahun uji akhir tidak pernah masuk CV; LOYO/rolling dan spatial CV hanya di data pengembangan.
+
+## Git
+
+- Jangan commit `RENCANA.md`, `persiapan/`, `docs/decisions.md` (sudah di `.gitignore`; periksa `git status` sebelum commit, hindari `git add .`).
+- Jangan push tanpa diminta; repo publik butuh izin teman satu tim.
+- Pesan commit `jenis: ringkasan` (`feat`, `fix`, `docs`, `data`, `refactor`, `test`, `chore`).
+- Pemakaian AI dicatat di `docs/catatan-ai.md`.

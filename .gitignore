@@ -1,0 +1,25 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*_cache/
+*_files/
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Rahasia & sistem
+.env
+.netrc
+_netrc
+.DS_Store
+Thumbs.db
+# Data mentah tidak di-commit (lihat data/README.md untuk cara mengunduh)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+# Catatan internal: memuat rencana skripsi dan urusan tim
+RENCANA.md
+persiapan/
+docs/decisions.md
