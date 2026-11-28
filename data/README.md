@@ -11,13 +11,14 @@ Disiapkan 24 November 2026. Jejak unduhan (URL, ukuran, SHA-256) ada di `manifes
 | `kode-wilayah/` | Kode Kemendagri 2016, 2018, 2020, 2022, 2023, 2025; penduduk; luas | [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah) (commit dikunci) | MIT | Kompilasi pihak ketiga dari Kepmendagri, bukan rilis resmi. 514 kab/kota di versi 2018 sampai 2025. Format SQL; berkas 2016 memakai tanda kutip ganda |
 | `cpc/` | Hujan harian berbasis penakar, 0,5°, jendela Indonesia, 2010–2025 | [NOAA PSL](https://psl.noaa.gov/data/gridded/data.cpc.globalprecip.html) | **cek** syarat kutip | Pembanding independen dari satelit, tetapi kasar dan jaringan penakar Indonesia jarang. Batas hari tiap negara berbeda |
 | `imerg_late/` | IMERG Late V07 harian (`GPM_3IMERGDL`), 0,1°, jendela 94–142 BT, 12 LS–7 LU, satu file per hari UTC | [NASA GES DISC](https://disc.gsfc.nasa.gov/) lewat OPeNDAP, `src/data/unduh_imerg.py` | NASA GES DISC Data Policy: terbuka, wajib sitasi produk + DOI (**cek** DOI di halaman dataset) | Uji 3 hari (2020-01-01 s.d. 03) lolos 28 Nov 2026: dimensi (time, lon, lat) = 1 × 480 × 190, satuan mm/day, tanpa NaN. Hari UTC = 07.00–07.00 WIB. Login Earthdata dari `~/_netrc` (di luar repo). Belum ditarik semua tahun |
+| `dibi_manual/` | DIBI BNPB, tabel dampak per kejadian, jenis **Banjir**, satu file per tahun 2010–2025 (27 kolom, `id` unik lintas tahun) | [dibi.bnpb.go.id](https://dibi.bnpb.go.id/), dashboard *Data Informasi Bencana Indonesia* → tab Tabular → ekspor CSV manual, 28 Nov 2026 | **cek** syarat pakai BNPB | Jalur B (portal), integritas belum terverifikasi: wajib cek silang dengan Buku Data Bencana sebelum dipakai. Kategori "Banjir dan Tanah Longsor" tidak ada di filter; subjenis muncul di `Nama Kejadian` (Banjir, Banjir Bandang, Banjir Genangan, Banjir Rob, Banjir dan Tanah Longsor) hanya di sebagian tahun. Semua `is_bencana` = True (filter aktif atau memang begitu: belum pasti). Jam kejadian selalu `08:08:08` (isian bawaan): pakai tanggal saja |
 | `dokumen/` | Juklak standar data kejadian dan dampak bencana (BNPB, 2023) | UNFPA Indonesia | dokumen publik | Definisi resmi ambang kejadian dan kelas kerusakan. Nomor dokumennya kosong, jadi pastikan versi final |
 
 ## Belum ada, perlu tindakan orang
 
 | Data | Kenapa belum | Langkah |
 |---|---|---|
-| DIBI BNPB (data utama) | Integritas portal belum bisa diverifikasi; data diminta resmi ke BNPB, unduhan otomatis tidak dilakukan | `persiapan/02-unduhan-manual.md` bagian 1 |
+| DIBI BNPB resmi (jalur A) | Ekspor portal sudah ada (`dibi_manual/`) tetapi belum terverifikasi; permintaan resmi ke BNPB belum dikirim | `persiapan/02-unduhan-manual.md` bagian 1 |
 | IMERG Late (2010–2025) dan Final | Akun Earthdata sudah siap; baru uji 3 hari Late | `unduh_imerg.py late 2010-01-01 2025-12-31`, lalu `final 2010-01-01 2025-09-30` |
 | Buku Data Bencana BNPB | Situs melarang robot AI | bagian 3 |
 | Batas + kode BPS (HDX COD) | Server tidak menjawab saat penyiapan | bagian 4 |

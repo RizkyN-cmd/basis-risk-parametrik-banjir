@@ -6,6 +6,10 @@ Kolom sumber dibaca dari struktur file atau metadata, bukan dari isi data. Datas
 
 `id`, `dt`, `minggu`, `bulan`, `tahun`, `id_provinsi_sdi`, `provinsi`, `id_kab_sdi`, `kabupaten`, `id_tipe_bencana`, `jenis_bencana`, `kategori_bencana`, `is_bencana`, `jumlah_kejadian`, `meninggal`, `hilang`, `luka_sakit`, `menderita_mengungsi`, `rumah_rusak_berat`, `rumah_rusak_sedang`, `rumah_rusak_ringan`, `rumah_terendam`, `pendidikan_rusak`, `rumah_ibadat_rusak`, `fasyankes_rusak`, `kantor_rusak`, `jembatan_rusak`. Dataset juga memuat `estimasi_kerugian_rumah` (rumus belum diketahui).
 
+## DIBI ekspor portal (`data/raw/dibi_manual/`, dibaca 28 Nov 2026)
+
+Header CSV: `id`, `Tanggal / Waktu Kejadian`, `Minggu`, `Bulan`, `Tahun`, `Kode Provinsi`, `Provinsi`, `Kode Kabupaten` (format Kemendagri, mis. `51.08`), `Kabupaten`, `Kode Jenis Kejadian`, `Nama Kejadian`, `Jenis Bencana`, `is_bencana`, `Jumlah Kejadian`, `Meninggal`, `Hilang`, `Luka / Sakit`, `menderita_mengungsi`, `Rumah Rusak Berat`, `Rumah Rusak Sedang`, `Rumah Rusak Ringan`, `Rumah Terendam`, `Satuan Pendidikan Rusak`, `Rumah Ibadat Rusak`, `Fasilitas Pelayanan Kesehatan Rusak`, `Kantor Rusak`, `Jembatan Rusak`. Kolom `estimasi_kerugian_rumah` tidak ikut di ekspor ini. Jam di `Tanggal / Waktu Kejadian` selalu `08:08:08` (bukan jam nyata). `Banjir Rob` (pasang laut) bukan dipicu hujan: aturan eksklusinya diputuskan di Fase 3.
+
 ## DesInventar (tag `fichas` di XML)
 
 Tanggal `fechano`/`fechames`/`fechadia`; jenis `evento` (termasuk BANJIR dan BANJIR DAN TANAH LONGSOR); wilayah `level0`–`level2`, `name0`–`name2`; dampak `muertos`, `desaparece`, `heridos`, `afectados`, `damnificados`, `evacuados`, `vivdest`, `vivafec`; penanda `hay_*`. Arti persisnya dicek ke tag `diccionario` dan panduan DesInventar. Kolom tambahan khusus Indonesia ada di tag `extension`.
