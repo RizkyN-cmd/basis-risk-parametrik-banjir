@@ -17,7 +17,7 @@ Disiapkan 24 November 2026. Jejak unduhan (URL, ukuran, SHA-256) ada di `manifes
 
 | Data | Kenapa belum | Langkah |
 |---|---|---|
-| DIBI BNPB (data utama) | Portal menunjukkan tanda peretasan; unduhan otomatis tidak dilakukan | `persiapan/02-unduhan-manual.md` bagian 1 |
+| DIBI BNPB (data utama) | Integritas portal belum bisa diverifikasi; data diminta resmi ke BNPB, unduhan otomatis tidak dilakukan | `persiapan/02-unduhan-manual.md` bagian 1 |
 | IMERG Late (2010–2025) dan Final | Akun Earthdata sudah siap; baru uji 3 hari Late | `unduh_imerg.py late 2010-01-01 2025-12-31`, lalu `final 2010-01-01 2025-09-30` |
 | Buku Data Bencana BNPB | Situs melarang robot AI | bagian 3 |
 | Batas + kode BPS (HDX COD) | Server tidak menjawab saat penyiapan | bagian 4 |

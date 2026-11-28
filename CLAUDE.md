@@ -25,7 +25,7 @@ Aturan induk `PROJECT/CLAUDE.md` tetap berlaku.
 
 - `data/raw/` tidak diubah. Setiap file baru dicatat di `data/README.md`; unduhan lewat skrip tercatat otomatis di `data/manifest.csv` (path, ukuran, SHA-256, URL).
 - `data/raw/*` dan `data/interim/*` di-ignore; `data/processed/` boleh di-commit kalau kecil dan lisensinya mengizinkan.
-- **Jangan mengakses dibi.bnpb.go.id secara otomatis** (portal menunjukkan tanda peretasan). DIBI hanya lewat permintaan resmi BNPB atau ekspor manual oleh orang, disimpan di `data/raw/dibi_manual/`, dan dicek silang dengan Buku Data Bencana serta DesInventar.
+- **Jangan mengakses dibi.bnpb.go.id secara otomatis** (integritas portal belum bisa diverifikasi). DIBI hanya lewat permintaan resmi BNPB atau ekspor manual oleh orang, disimpan di `data/raw/dibi_manual/`, dan dicek silang dengan Buku Data Bencana serta DesInventar.
 - Jangan menulis kredensial di kode. IMERG memakai login NASA Earthdata lewat `earthaccess` (`.netrc`/variabel lingkungan; `.netrc`/`.env` di-ignore).
 - Catatan sumber yang memengaruhi kode: XML DesInventar 343 MB, baca dengan `iterparse`; geoBoundaries tanpa kode wilayah (5 poligon bukan kab/kota); kode Kemendagri dari `cahyadsn/wilayah` (SQL, berkas 2016 memakai kutip ganda); CHIRPS bukan pembanding harian independen. Kolom tiap sumber: `docs/data_dictionary.md`.
 
