@@ -30,7 +30,7 @@ FITUR = ["h1", "h3", "h7", "h14", "maks1_7", "maks3_4", "awal_4_30", "api", "h3_
 MONOTON = [1] * 10 + [0] * 4
 KISI = [dict(num_leaves=nl, learning_rate=lr, min_child_samples=mc)
         for nl, lr, mc in itertools.product((15, 63), (0.03, 0.1), (100, 500))]
-TETAP = dict(objective="binary", feature_fraction=0.8, bagging_fraction=0.8, bagging_freq=1,
+TETAP = dict(objective="binary", metric="average_precision", feature_fraction=0.8, bagging_fraction=0.8, bagging_freq=1,
              monotone_constraints=MONOTON, monotone_constraints_method="advanced",
              seed=SEED, deterministic=True, verbose=-1, n_jobs=-1)
 
