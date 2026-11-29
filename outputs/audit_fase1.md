@@ -12,7 +12,8 @@ Definisi audit: kejadian berdampak = subtipe Banjir, Banjir Bandang, Banjir dan 
 | Kab/kota memenuhi per kelompok pulau | Bali-Nusa Tenggara 11, Jawa 42, Kalimantan-Sulawesi 19, Maluku-Papua 3, Sumatra 25 (ambang ≥ 3 tiap kelompok) | **lulus** |
 | Episode berdampak data latih (kab/kota memenuhi) | 856 (ambang ≥ 500) | **lulus** |
 | Perkiraan episode uji = laju dev × 3 | 198 (ambang ≥ 190) | **lulus** |
-| % kejadian banjir dengan isian rumah rusak terisi | 100.0% (ambang ≥ 70%) — lihat catatan isian | **lulus** |
+| Kelengkapan dampak minimal (≥ 1 kolom dampak > 0) | 89.0% (ambang ≥ 70%) | **lulus** |
+| Kestabilan pelaporan: tahun dengan % semua-dampak-0 > 2× median | 4 tahun [2010, 2011, 2012, 2013] (median 8.0%, batas 15.9%; no-go bila > 2) | **gagal** |
 | AUC akumulasi 3 hari maks [t−3, t] | 0.779 (ambang ≥ 0.65) | **lulus** |
 | Selisih total tahunan vs Buku Data Bencana (±5%) | Buku Data belum diunduh | **belum dinilai** |
 
@@ -45,7 +46,25 @@ Jumlah baris kejadian: 12576. `terisi_%` = sel tidak kosong; `bukan_nol_%` = sel
 | `kantor_rusak` | 100.0 | 1.5 |
 | `jembatan_rusak` | 100.0 | 5.3 |
 
-**Catatan isian:** ekspor portal tidak punya sel kosong; nilai yang tidak dilaporkan tidak bisa dibedakan dari nol. Kriteria "terisi" karena itu tidak informatif. Sesuai gerbang, ukuran ini perlu diganti dan dicatat sebagai deviasi (keputusan tim).
+**Catatan isian:** ekspor portal tidak punya sel kosong; nilai yang tidak dilaporkan tidak bisa dibedakan dari nol. Kriteria lama "isian rumah rusak terisi ≥ 70%" (100.0%) karena itu tidak informatif dan diganti dua kriteria di tabel gerbang (deviasi 29 Nov 2026).
+
+% kejadian banjir dengan semua kolom dampak = 0, per tahun dev:
+
+| Tahun | Kejadian | Semua dampak 0 (%) | Melewati batas |
+|---|---|---|---|
+| 2010 | 1101 | 36.6 | ya |
+| 2011 | 578 | 28.0 | ya |
+| 2012 | 593 | 36.6 | ya |
+| 2013 | 761 | 17.5 | ya |
+| 2014 | 610 | 7.5 |  |
+| 2015 | 531 | 10.2 |  |
+| 2016 | 825 | 8.8 |  |
+| 2017 | 980 | 8.0 |  |
+| 2018 | 884 | 4.4 |  |
+| 2019 | 790 | 4.3 |  |
+| 2020 | 1575 | 4.6 |  |
+| 2021 | 1849 | 2.3 |  |
+| 2022 | 1499 | 2.1 |  |
 
 ## Episode per kelompok pulau
 
@@ -80,4 +99,4 @@ Catatan: hari IMERG = 07.00–07.00 WIB, tanggal DIBI = tanggal lokal; jendela [
 
 ## Kesimpulan otomatis
 
-Semua kriteria yang bisa dinilai **lulus**. Keputusan go/no-go final menunggu cek Buku Data Bencana dan pengganti kriteria isian.
+Ada kriteria yang **gagal**; ikuti urutan perubahan di gerbang (wilayah → definisi dampak → rentang tahun → peril) dan catat di `docs/deviation_log.md`. Keputusan go/no-go final menunggu cek Buku Data Bencana.

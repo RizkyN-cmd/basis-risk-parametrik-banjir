@@ -35,6 +35,8 @@ MIN_EPISODE_LATIH = 500
 MIN_EPISODE_UJI = 190
 MIN_PERSEN_TERISI = 70.0
 MIN_AUC = 0.65
+MAKS_RASIO_NOL = 2.0     # % semua-dampak-0 per tahun <= 2x median (pengganti, 29 Nov 2026)
+MAKS_TAHUN_GAGAL = 2
 D_EPISODE = 7          # hari (A3)
 MIN_RUMAH_RUSAK = 5    # ringan + sedang + berat (definisi sementara audit)
 SUBTIPE_UTAMA = ["Banjir", "Banjir Bandang", "Banjir dan Tanah Longsor", "Banjir Genangan"]
@@ -103,6 +105,12 @@ def main() -> None:
         "bukan_nol_%": [100 * (banjir[c].fillna(0) > 0).mean() for c in kol_isian],
     }, index=kol_isian)
     persen_rumah_terisi = 100 * banjir[RUSAK].notna().all(axis=1).mean()
+    # Pengganti kriteria isian (deviasi 29 Nov 2026)
+    ada_dampak = (banjir[kol_isian].fillna(0) > 0).any(axis=1)
+    persen_informatif = 100 * ada_dampak.mean()
+    nol_per_tahun = 100 * (~ada_dampak).groupby(banjir["tahun"]).mean()
+    batas_nol = MAKS_RASIO_NOL * nol_per_tahun.median()
+    tahun_gagal = [int(t) for t, v in nol_per_tahun.items() if v > batas_nol]
 
     # 3. Episode berdampak
     def episodes(subtipe: list[str]) -> pd.DataFrame:
@@ -169,7 +177,8 @@ def main() -> None:
         ("Kab/kota memenuhi per kelompok pulau", ", ".join(f"{g} {int(v)}" for g, v in per_pulau["memenuhi"].items()) + f" (ambang ≥ {MIN_KAB_PER_PULAU} tiap kelompok)", pulau_ok),
         ("Episode berdampak data latih (kab/kota memenuhi)", f"{episode_latih} (ambang ≥ {MIN_EPISODE_LATIH})", episode_latih >= MIN_EPISODE_LATIH),
         ("Perkiraan episode uji = laju dev × 3", f"{perkiraan_uji:.0f} (ambang ≥ {MIN_EPISODE_UJI})", perkiraan_uji >= MIN_EPISODE_UJI),
-        ("% kejadian banjir dengan isian rumah rusak terisi", f"{persen_rumah_terisi:.1f}% (ambang ≥ {MIN_PERSEN_TERISI:.0f}%) — lihat catatan isian", persen_rumah_terisi >= MIN_PERSEN_TERISI),
+        ("Kelengkapan dampak minimal (≥ 1 kolom dampak > 0)", f"{persen_informatif:.1f}% (ambang ≥ {MIN_PERSEN_TERISI:.0f}%)", persen_informatif >= MIN_PERSEN_TERISI),
+        ("Kestabilan pelaporan: tahun dengan % semua-dampak-0 > 2× median", f"{len(tahun_gagal)} tahun {tahun_gagal} (median {nol_per_tahun.median():.1f}%, batas {batas_nol:.1f}%; no-go bila > {MAKS_TAHUN_GAGAL})", len(tahun_gagal) <= MAKS_TAHUN_GAGAL),
         ("AUC akumulasi 3 hari maks [t−3, t]", f"{auc:.3f} (ambang ≥ {MIN_AUC})", auc >= MIN_AUC),
     ]
 
@@ -202,7 +211,15 @@ def main() -> None:
     for c, r in isian.iterrows():
         L.append(f"| `{c}` | {r['terisi_%']:.1f} | {r['bukan_nol_%']:.1f} |")
     L.append("")
-    L.append("**Catatan isian:** ekspor portal tidak punya sel kosong; nilai yang tidak dilaporkan tidak bisa dibedakan dari nol. Kriteria \"terisi\" karena itu tidak informatif. Sesuai gerbang, ukuran ini perlu diganti dan dicatat sebagai deviasi (keputusan tim).")
+    L.append(f"**Catatan isian:** ekspor portal tidak punya sel kosong; nilai yang tidak dilaporkan tidak bisa dibedakan dari nol. Kriteria lama \"isian rumah rusak terisi ≥ 70%\" ({persen_rumah_terisi:.1f}%) karena itu tidak informatif dan diganti dua kriteria di tabel gerbang (deviasi 29 Nov 2026).")
+    L.append("")
+    L.append("% kejadian banjir dengan semua kolom dampak = 0, per tahun dev:")
+    L.append("")
+    L.append("| Tahun | Kejadian | Semua dampak 0 (%) | Melewati batas |")
+    L.append("|---|---|---|---|")
+    n_per_tahun = banjir.groupby("tahun").size()
+    for t, v in nol_per_tahun.items():
+        L.append(f"| {int(t)} | {int(n_per_tahun[t])} | {v:.1f} | {'ya' if v > batas_nol else ''} |")
     L.append("")
     L.append("## Episode per kelompok pulau")
     L.append("")
@@ -235,8 +252,9 @@ def main() -> None:
     L.append("## Kesimpulan otomatis")
     L.append("")
     L.append(("Semua kriteria yang bisa dinilai **lulus**. " if semua_lulus else "Ada kriteria yang **gagal**; ikuti urutan perubahan di gerbang (wilayah → definisi dampak → rentang tahun → peril) dan catat di `docs/deviation_log.md`. ")
-             + "Keputusan go/no-go final menunggu cek Buku Data Bencana dan pengganti kriteria isian.")
+             + "Keputusan go/no-go final menunggu cek Buku Data Bencana.")
     KELUAR_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(L))
 
 
