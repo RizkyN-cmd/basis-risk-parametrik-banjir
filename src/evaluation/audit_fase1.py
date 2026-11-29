@@ -40,29 +40,11 @@ MAKS_TAHUN_GAGAL = 2
 D_EPISODE = 7          # hari (A3)
 # Definisi dampak = ambang batas kejadian bencana Juklak BNPB 2023 butir a–c (deviasi 29 Nov 2026);
 # butir d–f (lahan, permintaan bantuan, status darurat) tidak ada kolomnya di ekspor DIBI.
-MIN_MENINGGAL = 1
-MIN_ORANG = 50          # luka_sakit + menderita_mengungsi
-MIN_BANGUNAN = 5        # rumah rusak R+S+B + fasilitas publik rusak (terendam tidak dihitung)
+from dampak import (FASILITAS, MIN_BANGUNAN, MIN_MENINGGAL, MIN_ORANG, RUSAK,  # noqa: E402
+                    SUBTIPE_UTAMA, berdampak, kriteria_bnpb)
 MIN_RUMAH_RUSAK_LAMA = 5  # definisi sementara pertama, hanya untuk pembanding di laporan
-SUBTIPE_UTAMA = ["Banjir", "Banjir Bandang", "Banjir dan Tanah Longsor", "Banjir Genangan"]
 # "Banjir Rob" (pasang laut) dikeluarkan di analisis utama audit; sensitivitas memasukkannya.
 
-RUSAK = ["rumah_rusak_ringan", "rumah_rusak_sedang", "rumah_rusak_berat"]
-FASILITAS = ["pendidikan_rusak", "rumah_ibadat_rusak", "fasyankes_rusak", "kantor_rusak"]
-
-
-def kriteria_bnpb(d: pd.DataFrame) -> pd.DataFrame:
-    """Tiga kolom boolean: butir a, b, c ambang batas kejadian bencana Juklak BNPB."""
-    f = d.fillna({c: 0 for c in RUSAK + FASILITAS + ["meninggal", "luka_sakit", "menderita_mengungsi"]})
-    return pd.DataFrame({
-        "a_meninggal": f["meninggal"] >= MIN_MENINGGAL,
-        "b_orang": (f["luka_sakit"] + f["menderita_mengungsi"]) >= MIN_ORANG,
-        "c_bangunan": f[RUSAK + FASILITAS].sum(axis=1) >= MIN_BANGUNAN,
-    }, index=d.index)
-
-
-def berdampak(d: pd.DataFrame) -> pd.Series:
-    return kriteria_bnpb(d).any(axis=1)
 KELUAR_MD = AKAR / "outputs" / "audit_fase1.md"
 KELUAR_FIG = AKAR / "outputs" / "figures" / "audit_fase1_kejadian_besar.png"
 KELUAR_KAB = INTERIM / "audit_fase1_per_kabkota.csv"

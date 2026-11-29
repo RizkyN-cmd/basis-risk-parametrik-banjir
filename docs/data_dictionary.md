@@ -30,6 +30,21 @@ Kolom ekspor portal diganti ke nama metadata: `id`, `dt` (tanggal, jam dibuang),
 
 `kode`, `tanggal` (hari UTC IMERG = 07.00–07.00 WIB), `hujan_mm` (rata-rata berbobot luas, float32).
 
-## Dataset gabungan kabupaten × tanggal
+## Tabel kejadian banjir (`data/interim/kejadian_banjir_dev.parquet`, `src/data/panel.py`)
 
-*(Fase 2)*
+Satu baris per laporan DIBI subtipe banjir (termasuk Rob), tahun pengembangan, duplikat persis dibuang. Kolom: `id`, `kode_kab`, `dt`, `tahun`, `bulan`, `nama_kejadian`, `rob` (bool), `jumlah_kejadian`, kolom dampak (`meninggal`, `hilang`, `luka_sakit`, `menderita_mengungsi`, `rumah_rusak_ringan/sedang/berat`, `rumah_terendam`, `pendidikan_rusak`, `rumah_ibadat_rusak`, `fasyankes_rusak`, `kantor_rusak`, `jembatan_rusak`), `a_meninggal`, `b_orang`, `c_bangunan` (butir ambang Juklak BNPB, `src/data/dampak.py`), `memenuhi_bnpb`.
+
+## Dataset gabungan kabupaten × tanggal (`data/interim/panel_dev.parquet`, `src/data/panel.py`)
+
+Satu baris per kab/kota × hari tahun pengembangan (514 × 2.556 hari). Tanpa target, episode, atau fitur lag (Fase 3–4).
+
+| Kolom | Arti |
+|---|---|
+| `kode_kab`, `kode_provinsi`, `kelompok_pulau` | kunci wilayah (Kemendagri 2025) dan blok spatial CV |
+| `tanggal`, `tahun`, `bulan` | tanggal lokal DIBI = hari UTC IMERG yang sama (lihat `decisions.md`) |
+| `hujan_late`, `hujan_final` | hujan harian berbobot luas, mm (Late = utama; Final = sensitivitas) |
+| `ada_banjir` | ada ≥ 1 laporan banjir non-Rob hari itu |
+| `n_laporan` | jumlah laporan banjir non-Rob (beberapa laporan sehari = satu kejadian, Juklak 4c) |
+| `memenuhi_bnpb` | minimal satu laporan hari itu memenuhi ambang Juklak butir a–c |
+| `n_rob` | jumlah laporan Banjir Rob (dipisah) |
+| kolom dampak | jumlah dari semua laporan non-Rob hari itu |

@@ -68,3 +68,30 @@ def test_muat_dev_hanya_tahun_dev():
     if not muat.BERKAS_DEV.exists():
         pytest.skip("data interim belum dibuat")
     assert set(muat.muat_dibi_dev()["tahun"].unique()) == set(muat.TAHUN_DEV)
+
+
+def test_kriteria_bnpb_batas():
+    import pandas as pd
+    from dampak import KOLOM_DAMPAK, berdampak
+    nol = {c: 0 for c in KOLOM_DAMPAK}
+    d = pd.DataFrame([
+        nol,
+        nol | {"meninggal": 1},
+        nol | {"luka_sakit": 20, "menderita_mengungsi": 30},
+        nol | {"menderita_mengungsi": 49},
+        nol | {"rumah_rusak_ringan": 3, "kantor_rusak": 2},
+        nol | {"rumah_terendam": 500},
+    ])
+    assert berdampak(d).tolist() == [False, True, True, False, True, False]
+
+
+def test_panel_dev_utuh():
+    import pandas as pd
+    p_path = muat.INTERIM / "panel_dev.parquet"
+    if not p_path.exists():
+        pytest.skip("panel belum dibuat")
+    p = pd.read_parquet(p_path, columns=["kode_kab", "tanggal", "tahun", "hujan_late"])
+    assert set(p["tahun"].unique()) == set(muat.TAHUN_DEV)          # tidak ada tahun uji/dikeluarkan
+    assert not p.duplicated(["kode_kab", "tanggal"]).any()
+    assert p["kode_kab"].nunique() == 514
+    assert p["hujan_late"].notna().all()

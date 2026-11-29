@@ -34,6 +34,7 @@ Disiapkan 24 November 2026. Jejak unduhan (URL, ukuran, SHA-256) ada di `manifes
 | `interim/dibi_dev.parquet` | `src/data/pisah_dibi.py` | DIBI tahun kandidat pengembangan 2014–2022 (2010–2013 dikeluarkan 29 Nov 2026); `muat_dibi_dev()` hanya mengembalikan `TAHUN_DEV` = 2015, 2017–2022 (2014 dan 2016 gagal cek Buku Data), semua jenis kejadian, nama kolom metadata, `dt` tanpa jam; read-only | tidak |
 | `interim/dibi_uji_TERKUNCI.parquet` | `src/data/pisah_dibi.py` | DIBI 2023–2025; hanya terbaca lewat `muat.muat_dibi_uji()` setelah `docs/analysis_plan.md` dikunci (A8); read-only. SHA-256 saat dibuat: `abf59570177bf6e299634d0cffca5f68879d7d4e17b567bfc9f38e937db8780d` | tidak |
 | `interim/hujan_imerg_{late,final}.parquet` | `src/features/hujan_kabkota.py` | hujan harian per kab/kota (mm), rata-rata berbobot luas (fraksi sel × cos lintang); Late 5.844 hari, Final 5.752 hari, tanpa NaN | tidak |
+| `interim/kejadian_banjir_dev.parquet`, `interim/panel_dev.parquet` | `src/data/panel.py` | tabel kejadian banjir bersih (12 duplikat persis dibuang) dan panel kab/kota × hari tahun pengembangan (1.313.784 baris); kolom di `docs/data_dictionary.md` | tidak |
 
 Kode Kabupaten DIBI memakai kode Kemendagri terbaru untuk semua tahun (termasuk provinsi Papua pemekaran 2022), jadi DIBI digabung ke tabel kab/kota lewat kode; semua kode di data pengembangan ada di Kemendagri 2025.
 
