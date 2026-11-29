@@ -48,3 +48,8 @@ Satu baris per kab/kota × hari tahun pengembangan (514 × 2.556 hari). Tanpa ta
 | `memenuhi_bnpb` | minimal satu laporan hari itu memenuhi ambang Juklak butir a–c |
 | `n_rob` | jumlah laporan Banjir Rob (dipisah) |
 | kolom dampak | jumlah dari semua laporan non-Rob hari itu |
+
+## Episode target (`data/interim/episode_dev.parquet`, `src/data/target.py`)
+
+Satu baris per episode: `kode_kab`, `mulai`, `akhir`, `n_hari` (hari berdampak dalam episode), `definisi` (`utama`, `longgar`, `ketat`), `D` (7 utama, 3 sensitivitas). Definisi di `docs/analysis_plan.md` butir 2. Jumlah per definisi: `outputs/tables/target_jumlah_episode.csv`.
+
