@@ -15,6 +15,7 @@ Isi saat AI dipakai, lalu ringkas menjadi bagian "Pemakaian AI" di README.
 | `src/models/{kerangka,loyo,t3_lgbm}.py`, `tests/test_kerangka.py` (29 Nov 2026) | Claude Code (Opus) | menulis kerangka anggaran/pemicu/kalibrasi, evaluasi LOYO (T1, regresi logistik, T2-B, acak, oracle), dan T3 LightGBM bersarang sesuai analysis_plan terkunci | 5 tes kerangka (jeda, batas bayar, kredibilitas, kalibrasi); jumlah bayar mendekati jumlah episode (kalibrasi anggaran bekerja). *(penulis: isi pemeriksaan sendiri)* |
 | `src/models/{spasial,sensitivitas,t3_jelaskan,uji_akhir}.py` (29 Nov 2026) | Claude Code (Opus) | spatial CV + H3, 10 uji sensitivitas, kalibrasi isotonik + SHAP, model final dan evaluasi uji akhir | uji kering pada tahun dev 2022 sebelum membuka data uji; pembentukan episode ulang dicek sama persis dengan Fase 3; SHA-256 berkas uji dicek saat dibuka. *(penulis: isi pemeriksaan sendiri)* |
 | `src/pricing/premi.py` (29 Nov 2026) | Claude Code (Opus) | pricing ilustratif: burning cost, Poisson vs Binomial Negatif, loading SD α = 0,1, TVaR 95%, bootstrap tahun | dasar harga dari pemicu OOF dev, bukan data uji. *(penulis: isi pemeriksaan sendiri)* |
+| `paper/draf_paper.md`, `src/evaluation/gambar_paper.py` (30 Nov 2026) | Claude Code (Opus) | menulis draf 1 paper dari keluaran kode; tinjauan pustaka hanya kerangka (literatur belum dibaca) | tiap angka di draf dicocokkan dengan tabel keluaran yang dirujuk. *(penulis: tulis ulang dengan kata sendiri dan periksa)* |
 
 ## Contoh pernyataan untuk README
 
