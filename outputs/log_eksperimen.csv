@@ -9,3 +9,13 @@ waktu,model,rincian
 2026-11-29T21:30:08,T2-B,"koefisien (b0, b1 log1p h3, musim, awal normal, awal basah) per lipatan {2015: [-6.956, 0.889, -0.023, 0.466, 0.809], 2017: [-7.128, 0.907, -0.076, 0.583, 0.929], 2018: [-7.01, 0.893, -0.065, 0.498, 0.841], 2019: [-6.992, 0.901, -0.086, 0.46, 0.798], 2020: [-7.206, 0.901, -0.08, 0.607, 0.957], 2021: [-7.238, 0.901, -0.117, 0.596, 0.942], 2022: [-7.361, 0.928, 0.006, 0.502, 0.894]}"
 2026-11-29T21:30:08,ringkasan LOYO,"312 kab/kota, 3830 episode, 472 detik"
 2026-11-29T21:35:20,spatial CV + H3,"leave-one-island-group-out; T2-B tidak dijalankan; LR C=0,1; T3 konfigurasi tetap; Z=0, k=λ̄ kelompok latih"
+2026-11-29T21:44:10,sensitivitas: utama (T3 konfigurasi tetap),507 detik; T3 konfigurasi tetap
+2026-11-29T21:52:04,sensitivitas: definisi longgar,474 detik; T3 konfigurasi tetap
+2026-11-29T21:58:43,sensitivitas: definisi ketat,398 detik; T3 konfigurasi tetap
+2026-11-29T22:06:22,sensitivitas: D = 3,459 detik; T3 konfigurasi tetap
+2026-11-29T22:13:51,"sensitivitas: jendela [mulai−5, akhir+1]",449 detik; T3 konfigurasi tetap
+2026-11-29T22:17:03,"sensitivitas: c = 1,5",191 detik; T3 konfigurasi tetap
+2026-11-29T22:24:25,sensitivitas: anggaran seragam,443 detik; T3 konfigurasi tetap
+2026-11-29T22:31:30,sensitivitas: tanpa batas bayar,425 detik; T3 konfigurasi tetap
+2026-11-29T22:32:28,sensitivitas: hujan IMERG Final,58 detik; T3 konfigurasi tetap
+2026-11-29T22:44:15,sensitivitas: semua 514 kab/kota,708 detik; T3 konfigurasi tetap

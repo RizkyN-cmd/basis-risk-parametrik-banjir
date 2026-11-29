@@ -1,0 +1,51 @@
+skenario,model,N,TP,FP,bayar,missed,false_share,missed_macro
+utama (T3 konfigurasi tetap),T2-B,3830,684.0,3234.0,3918.0,0.8214,0.8254,0.842
+utama (T3 konfigurasi tetap),T1 h3,3830,670.0,3131.0,3801.0,0.8251,0.8237,0.846
+utama (T3 konfigurasi tetap),Regresi logistik,3830,691.0,3189.0,3880.0,0.8196,0.8219,0.841
+utama (T3 konfigurasi tetap),T3 LightGBM,3830,767.0,3050.0,3817.0,0.7997,0.7991,0.8226
+utama (T3 konfigurasi tetap),Acak,3830,,,,0.9722,,
+utama (T3 konfigurasi tetap),Oracle,3830,,,,0.3765,,
+definisi longgar,T2-B,4720,923.0,3909.0,4832.0,0.8044,0.809,0.8241
+definisi longgar,T1 h3,4720,918.0,3819.0,4737.0,0.8055,0.8062,0.8241
+definisi longgar,Regresi logistik,4720,926.0,3854.0,4780.0,0.8038,0.8063,0.8251
+definisi longgar,T3 LightGBM,4720,1027.0,3708.0,4735.0,0.7824,0.7831,0.8044
+definisi longgar,Acak,4720,,,,0.9658,,
+definisi longgar,Oracle,4720,,,,0.3453,,
+definisi ketat,T2-B,595,39.0,649.0,688.0,0.9345,0.9433,0.9499
+definisi ketat,T1 h3,595,31.0,610.0,641.0,0.9479,0.9516,0.9611
+definisi ketat,Regresi logistik,595,34.0,619.0,653.0,0.9429,0.9479,0.9538
+definisi ketat,T3 LightGBM,595,29.0,615.0,644.0,0.9513,0.955,0.9683
+definisi ketat,Acak,595,,,,0.994,,
+definisi ketat,Oracle,595,,,,0.2487,,
+D = 3,T2-B,4205,767.0,3564.0,4331.0,0.8176,0.8229,0.8417
+D = 3,T1 h3,4205,740.0,3428.0,4168.0,0.824,0.8225,0.8482
+D = 3,Regresi logistik,4205,743.0,3511.0,4254.0,0.8233,0.8253,0.8478
+D = 3,T3 LightGBM,4205,854.0,3326.0,4180.0,0.7969,0.7957,0.8247
+D = 3,Acak,4205,,,,0.9719,,
+D = 3,Oracle,4205,,,,0.3898,,
+"jendela [mulai−5, akhir+1]",T2-B,3830,905.0,3013.0,3918.0,0.7637,0.769,0.7865
+"jendela [mulai−5, akhir+1]",T1 h3,3830,876.0,2925.0,3801.0,0.7713,0.7695,0.797
+"jendela [mulai−5, akhir+1]",Regresi logistik,3830,879.0,2991.0,3870.0,0.7705,0.7729,0.7955
+"jendela [mulai−5, akhir+1]",T3 LightGBM,3830,938.0,2912.0,3850.0,0.7551,0.7564,0.7825
+"jendela [mulai−5, akhir+1]",Acak,3830,,,,0.9558,,
+"jendela [mulai−5, akhir+1]",Oracle,3830,,,,0.3765,,
+"c = 1,5",T2-B,3830,694,3194,3888,0.8188,0.8215,0.8403
+anggaran seragam,T2-B,3830,607.0,3372.0,3979.0,0.8415,0.8474,0.8281
+anggaran seragam,T1 h3,3830,619.0,3288.0,3907.0,0.8384,0.8416,0.8202
+anggaran seragam,Regresi logistik,3830,626.0,3298.0,3924.0,0.8366,0.8405,0.8231
+anggaran seragam,T3 LightGBM,3830,697.0,3159.0,3856.0,0.818,0.8192,0.8031
+anggaran seragam,Acak,3830,,,,0.9781,,
+anggaran seragam,Oracle,3830,,,,0.3507,,
+tanpa batas bayar,T2-B,3830,690.0,3289.0,3979.0,0.8198,0.8266,0.8393
+tanpa batas bayar,T1 h3,3830,675.0,3161.0,3836.0,0.8238,0.824,0.8445
+tanpa batas bayar,Regresi logistik,3830,701.0,3243.0,3944.0,0.817,0.8223,0.8372
+tanpa batas bayar,T3 LightGBM,3830,778.0,3100.0,3878.0,0.7969,0.7994,0.8194
+tanpa batas bayar,Acak,3830,,,,0.9722,,
+tanpa batas bayar,Oracle,3830,,,,0.3765,,
+hujan IMERG Final,T1 h3 Final,3830,685,3124,3809,0.8211,0.8202,0.8447
+semua 514 kab/kota,T2-B,4189,704.0,3560.0,4264.0,0.8319,0.8349,0.8693
+semua 514 kab/kota,T1 h3,4189,687.0,3445.0,4132.0,0.836,0.8337,0.874
+semua 514 kab/kota,Regresi logistik,4189,705.0,3519.0,4224.0,0.8317,0.8331,0.8719
+semua 514 kab/kota,T3 LightGBM,4189,755.0,3380.0,4135.0,0.8198,0.8174,0.8669
+semua 514 kab/kota,Acak,4189,,,,0.9746,,
+semua 514 kab/kota,Oracle,4189,,,,0.3734,,
