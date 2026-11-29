@@ -9,7 +9,7 @@ Definisi audit: kejadian berdampak = subtipe Banjir, Banjir Bandang, Banjir dan 
 | Kriteria | Nilai | Status |
 |---|---|---|
 | Jumlah kab/kota memenuhi (≥ 5 episode dev) | 100 (ambang ≥ 50) | **lulus** |
-| Kab/kota memenuhi per kelompok pulau | Bali-Nusa Tenggara 11, Jawa 42, Kalimantan 0, Maluku-Papua 3, Sulawesi 19, Sumatra 25 (ambang ≥ 3 tiap kelompok) | **gagal** |
+| Kab/kota memenuhi per kelompok pulau | Bali-Nusa Tenggara 11, Jawa 42, Kalimantan-Sulawesi 19, Maluku-Papua 3, Sumatra 25 (ambang ≥ 3 tiap kelompok) | **lulus** |
 | Episode berdampak data latih (kab/kota memenuhi) | 856 (ambang ≥ 500) | **lulus** |
 | Perkiraan episode uji = laju dev × 3 | 198 (ambang ≥ 190) | **lulus** |
 | % kejadian banjir dengan isian rumah rusak terisi | 100.0% (ambang ≥ 70%) — lihat catatan isian | **lulus** |
@@ -53,11 +53,12 @@ Jumlah baris kejadian: 12576. `terisi_%` = sel tidak kosong; `bukan_nol_%` = sel
 |---|---|---|---|
 | Bali-Nusa Tenggara | 41 | 11 | 124 |
 | Jawa | 119 | 42 | 505 |
-| Kalimantan | 56 | 0 | 43 |
+| Kalimantan-Sulawesi | 137 | 19 | 304 |
 | Maluku-Papua | 63 | 3 | 86 |
-| Sulawesi | 81 | 19 | 261 |
 | Sumatra | 154 | 25 | 365 |
 | **Total** | 514 | 100 | 1384 |
+
+Rincian blok gabungan (deviasi 29 Nov 2026): Kalimantan 56 kab/kota, 0 memenuhi, 43 episode; Sulawesi 81 kab/kota, 19 memenuhi, 261 episode.
 
 Episode berdampak semua kab/kota: 1384 (perkiraan uji dari semua kab/kota: 319). Dengan Banjir Rob: 1413.
 
@@ -69,9 +70,8 @@ AUC utama (semua kab/kota, hari kejadian berdampak vs hari lain): 0.779; 1486 ha
 - Hanya kab/kota memenuhi: 0.789
 - Bali-Nusa Tenggara: 0.869
 - Jawa: 0.784
-- Kalimantan: 0.797
+- Kalimantan-Sulawesi: 0.734
 - Maluku-Papua: 0.807
-- Sulawesi: 0.753
 - Sumatra: 0.778
 
 Catatan: hari IMERG = 07.00–07.00 WIB, tanggal DIBI = tanggal lokal; jendela [t−3, t] memuat hujan hari t yang sebagian jatuh sesudah kejadian. Hari di sekitar kejadian ikut sebagai negatif (konservatif).
@@ -80,4 +80,4 @@ Catatan: hari IMERG = 07.00–07.00 WIB, tanggal DIBI = tanggal lokal; jendela [
 
 ## Kesimpulan otomatis
 
-Ada kriteria yang **gagal**; ikuti urutan perubahan di gerbang (wilayah → definisi dampak → rentang tahun → peril) dan catat di `docs/deviation_log.md`. Keputusan go/no-go final menunggu cek Buku Data Bencana dan pengganti kriteria isian.
+Semua kriteria yang bisa dinilai **lulus**. Keputusan go/no-go final menunggu cek Buku Data Bencana dan pengganti kriteria isian.

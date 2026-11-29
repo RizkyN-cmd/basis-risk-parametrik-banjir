@@ -43,13 +43,15 @@ ALIAS_GB = {
     "malukutenggarabarat": "81.03",    # kini Kabupaten Kepulauan Tanimbar
 }
 
-# Blok spatial CV (A7), ditetapkan dari dua digit kode provinsi sebelum data kejadian dilihat
+# Blok spatial CV (A7), ditetapkan dari dua digit kode provinsi sebelum data kejadian dilihat;
+# satu penggabungan sesudah audit Fase 1 (lihat docs/deviation_log.md)
 KELOMPOK_PULAU = {
     "Sumatra": ["11", "12", "13", "14", "15", "16", "17", "18", "19", "21"],
     "Jawa": ["31", "32", "33", "34", "35", "36"],
     "Bali-Nusa Tenggara": ["51", "52", "53"],
-    "Kalimantan": ["61", "62", "63", "64", "65"],
-    "Sulawesi": ["71", "72", "73", "74", "75", "76"],
+    # Kalimantan digabung dengan Sulawesi: audit Fase 1 menemukan 0 kab/kota Kalimantan
+    # dengan >= 5 episode dev (deviation_log 2026-11-29)
+    "Kalimantan-Sulawesi": ["61", "62", "63", "64", "65", "71", "72", "73", "74", "75", "76"],
     "Maluku-Papua": ["81", "82", "91", "92", "93", "94", "95", "96"],
 }
 PROV_KE_PULAU = {p: k for k, ps in KELOMPOK_PULAU.items() for p in ps}

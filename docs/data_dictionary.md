@@ -20,7 +20,7 @@ Tanggal `fechano`/`fechames`/`fechadia`; jenis `evento` (termasuk BANJIR dan BAN
 
 ## Tabel kab/kota (`data/processed/kabkota.csv`)
 
-`kode` (Kemendagri 2025, `PP.KK`), `nama`, `kode_provinsi`, `kelompok_pulau` (Sumatra, Jawa, Bali-Nusa Tenggara, Kalimantan, Sulawesi, Maluku-Papua), `shapeID`, `shapeName` (geoBoundaries).
+`kode` (Kemendagri 2025, `PP.KK`), `nama`, `kode_provinsi`, `kelompok_pulau` (Sumatra, Jawa, Bali-Nusa Tenggara, Kalimantan-Sulawesi, Maluku-Papua; Kalimantan dan Sulawesi digabung 29 Nov 2026), `shapeID`, `shapeName` (geoBoundaries).
 
 ## DIBI interim (`data/interim/dibi_dev.parquet`, `dibi_uji_TERKUNCI.parquet`)
 
