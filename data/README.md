@@ -14,13 +14,14 @@ Disiapkan 24 November 2026. Jejak unduhan (URL, ukuran, SHA-256) ada di `manifes
 | `imerg_final/` | IMERG Final V07 harian (`GPM_3IMERGDF`), 0,1°, jendela sama dengan Late, satu file per hari UTC | [NASA GES DISC](https://disc.gsfc.nasa.gov/) lewat OPeNDAP, `src/data/unduh_imerg.py final` | NASA GES DISC Data Policy: terbuka, wajib sitasi produk + DOI (**cek** DOI di halaman dataset) | **Lengkap 29 Nov 2026:** 5.752 file (2010-01-01 s.d. 2025-09-30, tanpa hari hilang), 1,2 GB; dua kali terputus karena server OPeNDAP tidak terjangkau, dilanjutkan ulang; semua file terbaca, grid 480 × 190, tidak ada yang seluruhnya NaN. Dipakai untuk uji robustness (bukan pemicu operasional) |
 | `dibi_manual/` | DIBI BNPB, tabel dampak per kejadian, jenis **Banjir**, satu file per tahun 2010–2025 (27 kolom, `id` unik lintas tahun) | [dibi.bnpb.go.id](https://dibi.bnpb.go.id/), dashboard *Data Informasi Bencana Indonesia* → tab Tabular → ekspor CSV manual, 28 Nov 2026 | **cek** syarat pakai BNPB | Jalur B (portal), integritas belum terverifikasi: wajib cek silang dengan Buku Data Bencana sebelum dipakai. Kategori "Banjir dan Tanah Longsor" tidak ada di filter; subjenis muncul di `Nama Kejadian` (Banjir, Banjir Bandang, Banjir Genangan, Banjir Rob, Banjir dan Tanah Longsor) hanya di sebagian tahun. Semua `is_bencana` = True (filter aktif atau memang begitu: belum pasti). Jam kejadian selalu `08:08:08` (isian bawaan): pakai tanggal saja |
 | `dokumen/` | Juklak standar data kejadian dan dampak bencana (BNPB, 2023) | UNFPA Indonesia | dokumen publik | Definisi resmi ambang kejadian dan kelas kerusakan. Nomor dokumennya kosong, jadi pastikan versi final |
+| `buku_data/` | Buku Data Bencana Indonesia BNPB, edisi 2014, 2015, 2016, 2017, 2018, 2020, 2022 (PDF), dinamai `buku_data_bencana_TAHUN.pdf` | situs BNPB, unduh manual pemilik 29 Nov 2026 (nama asli berkas tercatat di `manifest.csv`) | publikasi pemerintah, **cek** syarat kutip | Edisi 2019 dan 2021 tidak ditemukan. Angka banjir per tahun dibaca manual ke `src/evaluation/cek_buku_data.py` (sumber halaman dicatat); buku 2014–2016 memisahkan kategori Banjir dan Tanah Longsor. Hasil cek ±5%: `outputs/cek_buku_data.md` |
 
 ## Belum ada, perlu tindakan orang
 
 | Data | Kenapa belum | Langkah |
 |---|---|---|
 | DIBI BNPB resmi (jalur A) | Ekspor portal sudah ada (`dibi_manual/`) tetapi belum terverifikasi; permintaan resmi ke BNPB belum dikirim | `persiapan/02-unduhan-manual.md` bagian 1 |
-| Buku Data Bencana BNPB | Situs melarang robot AI | bagian 3 |
+| Buku Data Bencana 2019, 2021, 2023–2025 | Tidak ditemukan / belum dicari pemilik | bagian 3 |
 | Batas + kode BPS (HDX COD) | Server tidak menjawab saat penyiapan | bagian 4 |
 | Stasiun BMKG, ERA5 (opsional) | Butuh akun | bagian 5 |
 
