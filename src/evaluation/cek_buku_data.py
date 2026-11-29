@@ -20,7 +20,7 @@ import pandas as pd
 
 AKAR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(AKAR / "src" / "data"))
-from muat import TAHUN_DEV, muat_dibi_dev  # noqa: E402
+from muat import TAHUN_KANDIDAT_DEV, muat_dibi_dev  # noqa: E402
 
 TOLERANSI = 0.05
 MAKS_TAHUN_GAGAL = 2
@@ -42,9 +42,9 @@ KELUAR = AKAR / "outputs" / "cek_buku_data.md"
 
 
 def main() -> None:
-    d = muat_dibi_dev()
+    d = muat_dibi_dev(semua_kandidat=True)
     baris = []
-    for th in TAHUN_DEV:
+    for th in TAHUN_KANDIDAT_DEV:
         x = d[d["tahun"] == th]
         sub = SUBTIPE_DASAR + ([BTL] if th >= 2017 else [])
         utama = x.loc[x["nama_kejadian"].isin(sub), "jumlah_kejadian"].sum()
@@ -68,7 +68,7 @@ def main() -> None:
         buku = "tidak ada" if pd.isna(r["buku"]) else f"{int(r['buku'])}"
         L.append(f"| {r['tahun']} | {buku} | {r['dibi']:.0f} | {f(r['selisih'])} | {r['dibi_rob']:.0f} | {f(r['selisih_rob'])} | {r['sumber']} |")
     L += ["",
-          f"Tahun dinilai: {len(dinilai)} dari {len(t)}; gagal (|selisih| > {TOLERANSI:.0%}): {len(gagal)} {list(gagal['tahun'])}.",
+          f"Tahun dinilai: {len(dinilai)} dari {len(t)}; gagal (selisih absolut > {TOLERANSI:.0%}): {len(gagal)} {list(gagal['tahun'])}.",
           f"Aturan gerbang: tahun gagal dikeluarkan; > {MAKS_TAHUN_GAGAL} tahun gagal → no-go untuk sumber DIBI. Status: {'**lulus**' if ok else '**gagal (no-go)**'}.", "",
           "Catatan: DIBI adalah basis data hidup yang terus diperbarui, sedangkan Buku Data adalah potret saat terbit; selisih kecil wajar. Tahun tanpa buku (2019, 2021) belum dinilai."]
     KELUAR.write_text("\n".join(L) + "\n", encoding="utf-8")

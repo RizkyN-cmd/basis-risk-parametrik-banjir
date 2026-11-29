@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Konteks
 
-Proyek riset dua orang: mengukur **basis risk** pemicu asuransi parametrik banjir di tingkat kab/kota Indonesia, membandingkan tiga tingkat pemicu pada **anggaran bayar yang sama**: T1 ambang hujan sederhana, T2 gabungan (A pemicu ganda, B ambang adaptif), T3 ML penuh (LightGBM), plus regresi logistik sebagai referensi. Status: Fase 0 (keputusan awal), belum ada analisis.
+Proyek riset dua orang: mengukur **basis risk** pemicu asuransi parametrik banjir di tingkat kab/kota Indonesia, membandingkan tiga tingkat pemicu pada **anggaran bayar yang sama**: T1 ambang hujan sederhana, T2 gabungan (A pemicu ganda, B ambang adaptif), T3 ML penuh (LightGBM), plus regresi logistik sebagai referensi. Status: gerbang Fase 1 **GO** (29 Nov 2026); tahun pengembangan 2015, 2017–2022, uji 2023–2025; definisi dampak audit = ambang BNPB (lihat `docs/deviation_log.md`). Berikutnya Fase 2.
 
 Dokumen internal (tidak di-commit): `RENCANA.md` (rencana lengkap, Fase 0–12), `persiapan/01-analisis-rencana.md` (butir metode A1–A9 yang harus diputuskan, temuan data B1–B9), `persiapan/02-unduhan-manual.md`, `persiapan/03-gerbang-go-no-go.md`, `docs/decisions.md`. Baca dokumen itu sebelum mengerjakan desain atau data.
 

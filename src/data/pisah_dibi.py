@@ -19,7 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from muat import AKAR, BERKAS_DEV, BERKAS_UJI, INTERIM, TAHUN_DEV, TAHUN_UJI  # noqa: E402
+from muat import AKAR, BERKAS_DEV, BERKAS_UJI, INTERIM, TAHUN_KANDIDAT_DEV, TAHUN_UJI  # noqa: E402
 
 MENTAH = AKAR / "data" / "raw" / "dibi_manual"
 
@@ -80,12 +80,12 @@ def main() -> None:
         if th in berkas:
             raise ValueError(f"Dua ekspor untuk tahun {th}: pilih satu dan catat di data/README.md")
         berkas[th] = p
-    kurang = [t for t in [*TAHUN_DEV, *TAHUN_UJI] if t not in berkas]
+    kurang = [t for t in [*TAHUN_KANDIDAT_DEV, *TAHUN_UJI] if t not in berkas]
     if kurang:
         raise SystemExit(f"Ekspor tahun belum ada: {kurang}")
 
     INTERIM.mkdir(parents=True, exist_ok=True)
-    for nama, tahun, tujuan in (("dev", TAHUN_DEV, BERKAS_DEV), ("uji", TAHUN_UJI, BERKAS_UJI)):
+    for nama, tahun, tujuan in (("dev", TAHUN_KANDIDAT_DEV, BERKAS_DEV), ("uji", TAHUN_UJI, BERKAS_UJI)):
         d = pd.concat([baca_tahun(berkas[t]) for t in tahun], ignore_index=True)
         if not d["tahun"].isin(list(tahun)).all() or not d["dt"].dt.year.isin(list(tahun)).all():
             raise ValueError(f"Ada baris di luar tahun {nama}")

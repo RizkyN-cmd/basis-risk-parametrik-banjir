@@ -14,7 +14,7 @@ Dibuat oleh `src/evaluation/cek_buku_data.py`. Tahun pengembangan saja. Aturan p
 | 2021 | tidak ada | 1719 | – | 1795 | – | buku tidak tersedia |
 | 2022 | 1531 | 1458 | -4.7% | 1532 | +0.1% | rincian kejadian, Bab 1 |
 
-Tahun dinilai: 7 dari 9; gagal (|selisih| > 5%): 2 [2014, 2016].
+Tahun dinilai: 7 dari 9; gagal (selisih absolut > 5%): 2 [2014, 2016].
 Aturan gerbang: tahun gagal dikeluarkan; > 2 tahun gagal → no-go untuk sumber DIBI. Status: **lulus**.
 
 Catatan: DIBI adalah basis data hidup yang terus diperbarui, sedangkan Buku Data adalah potret saat terbit; selisih kecil wajar. Tahun tanpa buku (2019, 2021) belum dinilai.

@@ -57,3 +57,14 @@ def test_bobot_kotak_sederhana():
     assert np.allclose(W.sum(axis=1), 1)
     assert (W[0] > 0).sum() == 2          # dua sel penuh di baris paling selatan
     assert (W[1] > 0).sum() == 1          # poligon kecil di dalam satu sel
+
+
+def test_tahun_dikeluarkan_tidak_di_dev():
+    assert not set(muat.TAHUN_DIKELUARKAN) & set(muat.TAHUN_DEV)
+    assert set(muat.TAHUN_DEV) <= set(muat.TAHUN_KANDIDAT_DEV)
+
+
+def test_muat_dev_hanya_tahun_dev():
+    if not muat.BERKAS_DEV.exists():
+        pytest.skip("data interim belum dibuat")
+    assert set(muat.muat_dibi_dev()["tahun"].unique()) == set(muat.TAHUN_DEV)

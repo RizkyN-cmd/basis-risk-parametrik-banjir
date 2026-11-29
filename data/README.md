@@ -31,7 +31,7 @@ Disiapkan 24 November 2026. Jejak unduhan (URL, ukuran, SHA-256) ada di `manifes
 |---|---|---|---|
 | `processed/kabkota.csv` | `src/data/wilayah.py` | 514 kab/kota: kode dan nama Kemendagri 2025, kode provinsi, kelompok pulau (blok spatial CV, A7), `shapeID`/`shapeName` geoBoundaries. Atribusi: cahyadsn/wilayah (MIT), geoBoundaries (CC BY 3.0 IGO) | ya |
 | `interim/kabkota.gpkg` | `src/data/wilayah.py` | poligon geoBoundaries + kode Kemendagri (5 poligon bukan kab/kota dibuang; 11 nama dicocokkan lewat alias, mis. Toba Samosir → Toba, Mamuju Utara → Pasangkayu) | tidak |
-| `interim/dibi_dev.parquet` | `src/data/pisah_dibi.py` | DIBI tahun `TAHUN_DEV` (kini 2014–2022; 2010–2013 dikeluarkan 29 Nov 2026), semua jenis kejadian, nama kolom metadata, `dt` tanpa jam; read-only | tidak |
+| `interim/dibi_dev.parquet` | `src/data/pisah_dibi.py` | DIBI tahun kandidat pengembangan 2014–2022 (2010–2013 dikeluarkan 29 Nov 2026); `muat_dibi_dev()` hanya mengembalikan `TAHUN_DEV` = 2015, 2017–2022 (2014 dan 2016 gagal cek Buku Data), semua jenis kejadian, nama kolom metadata, `dt` tanpa jam; read-only | tidak |
 | `interim/dibi_uji_TERKUNCI.parquet` | `src/data/pisah_dibi.py` | DIBI 2023–2025; hanya terbaca lewat `muat.muat_dibi_uji()` setelah `docs/analysis_plan.md` dikunci (A8); read-only. SHA-256 saat dibuat: `abf59570177bf6e299634d0cffca5f68879d7d4e17b567bfc9f38e937db8780d` | tidak |
 | `interim/hujan_imerg_{late,final}.parquet` | `src/features/hujan_kabkota.py` | hujan harian per kab/kota (mm), rata-rata berbobot luas (fraksi sel × cos lintang); Late 5.844 hari, Final 5.752 hari, tanpa NaN | tidak |
 

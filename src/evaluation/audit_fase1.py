@@ -107,7 +107,7 @@ def main() -> None:
     n_tahun = len(TAHUN_DEV)
 
     # 1. Konsistensi tanggal dan kode
-    dev_txt = f"{TAHUN_DEV[0]}–{TAHUN_DEV[-1]}"
+    dev_txt = ", ".join(str(t) for t in TAHUN_DEV)
     cek = {
         "kolom `tahun` = tahun `dt`": bool((dibi["tahun"] == dibi["dt"].dt.year).all()),
         f"`dt` di dalam {dev_txt}": bool(dibi["dt"].dt.year.isin(list(TAHUN_DEV)).all()),
@@ -209,7 +209,7 @@ def main() -> None:
     L = []
     L.append("# Audit data Fase 1")
     L.append("")
-    L.append(f"Dibuat oleh `src/evaluation/audit_fase1.py` pada {date.today().isoformat()}. Data pengembangan {dev_txt} saja (2010–2013 dikeluarkan, deviasi 29 Nov 2026); berkas uji 2023–2025 tidak dibuka. Ambang dari `persiapan/03-gerbang-go-no-go.md` (disepakati 29 Nov 2026). Sumber kejadian: ekspor manual portal DIBI (jalur B, belum diverifikasi BNPB).")
+    L.append(f"Dibuat oleh `src/evaluation/audit_fase1.py` pada {date.today().isoformat()}. Data pengembangan {dev_txt} saja (2010–2013 dikeluarkan karena pelaporan tidak stabil; 2014 dan 2016 karena gagal cek Buku Data; deviasi 29 Nov 2026); berkas uji 2023–2025 tidak dibuka. Ambang dari `persiapan/03-gerbang-go-no-go.md` (disepakati 29 Nov 2026). Sumber kejadian: ekspor manual portal DIBI (jalur B, belum diverifikasi BNPB).")
     L.append("")
     L.append("Definisi audit: kejadian berdampak = subtipe " + ", ".join(SUBTIPE_UTAMA) + f" yang memenuhi ambang batas kejadian bencana Juklak BNPB 2023 butir a–c: meninggal ≥ {MIN_MENINGGAL}, atau luka + menderita/mengungsi ≥ {MIN_ORANG} orang, atau rumah rusak (ringan + sedang + berat) + fasilitas publik rusak (pendidikan, ibadat, kesehatan, kantor) ≥ {MIN_BANGUNAN} unit (deviasi 29 Nov 2026; definisi pertama: rumah rusak ≥ {MIN_RUMAH_RUSAK_LAMA}); digabung per kab/kota menjadi episode bila jaraknya ≤ {D_EPISODE} hari. Banjir Rob dikeluarkan (sensitivitas di bawah).")
     L.append("")
@@ -219,7 +219,14 @@ def main() -> None:
     L.append("|---|---|---|")
     for k, v, ok in hasil:
         L.append(f"| {k} | {v} | {lulus(ok)} |")
-    L.append("| Selisih total tahunan vs Buku Data Bencana (±5%) | Buku Data belum diunduh | **belum dinilai** |")
+    cek_buku = AKAR / "outputs" / "cek_buku_data.md"
+    if cek_buku.exists():
+        teks = cek_buku.read_text(encoding="utf-8")
+        ringkas = next(l for l in teks.splitlines() if l.startswith("Tahun dinilai"))
+        status = "**lulus**" if "Status: **lulus**" in teks else "**gagal**"
+        L.append(f"| Selisih total tahunan vs Buku Data Bencana (±5%) | {ringkas} Tahun gagal dikeluarkan dari pengembangan (`outputs/cek_buku_data.md`) | {status} |")
+    else:
+        L.append("| Selisih total tahunan vs Buku Data Bencana (±5%) | jalankan `src/evaluation/cek_buku_data.py` | **belum dinilai** |")
     L.append("")
     L.append("## Konsistensi tanggal dan kode")
     L.append("")
@@ -276,7 +283,7 @@ def main() -> None:
     L.append("## Kesimpulan otomatis")
     L.append("")
     L.append(("Semua kriteria yang bisa dinilai **lulus**. " if semua_lulus else "Ada kriteria yang **gagal**; ikuti urutan perubahan di gerbang (wilayah → definisi dampak → rentang tahun → peril) dan catat di `docs/deviation_log.md`. ")
-             + "Keputusan go/no-go final menunggu cek Buku Data Bencana.")
+             + ("" if cek_buku.exists() else "Keputusan go/no-go final menunggu cek Buku Data Bencana."))
     KELUAR_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(L))
