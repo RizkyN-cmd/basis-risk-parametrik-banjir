@@ -2,7 +2,7 @@
 
     python src/evaluation/audit_fase1.py
 
-Hanya data pengembangan (2010–2022); berkas uji tidak dibuka. Ambang di bawah
+Hanya data pengembangan (TAHUN_DEV di src/data/muat.py); berkas uji tidak dibuka. Ambang di bawah
 disalin dari gerbang yang disepakati 29 Nov 2026 dan tidak boleh diubah di sini.
 
 Keluaran:
@@ -87,9 +87,10 @@ def main() -> None:
     n_tahun = len(TAHUN_DEV)
 
     # 1. Konsistensi tanggal dan kode
+    dev_txt = f"{TAHUN_DEV[0]}–{TAHUN_DEV[-1]}"
     cek = {
         "kolom `tahun` = tahun `dt`": bool((dibi["tahun"] == dibi["dt"].dt.year).all()),
-        "`dt` di dalam 2010–2022": bool(dibi["dt"].dt.year.isin(list(TAHUN_DEV)).all()),
+        f"`dt` di dalam {dev_txt}": bool(dibi["dt"].dt.year.isin(list(TAHUN_DEV)).all()),
         "`id` unik": bool(~dibi["id"].duplicated().any()),
         "kode kab diawali kode provinsi": bool((dibi["kode_kab"].str[:2] == dibi["kode_provinsi"]).all()),
         "semua kode kab ada di Kemendagri 2025": bool(dibi["kode_kab"].isin(kab["kode"]).all()),
@@ -162,7 +163,7 @@ def main() -> None:
         a.set_title(f"{nama[e['kode_kab']]} ({e['mulai'].date()}), rumah rusak {int(e['rumah_rusak'])}", fontsize=9)
         a.set_ylabel("mm/hari", fontsize=8); a.tick_params(labelsize=7)
     ax[0, 0].legend(fontsize=7)
-    fig.suptitle("Hujan IMERG Late per kab/kota di sekitar enam episode dengan rumah rusak terbanyak (2010–2022)", fontsize=10)
+    fig.suptitle(f"Hujan IMERG Late per kab/kota di sekitar enam episode dengan rumah rusak terbanyak ({dev_txt})", fontsize=10)
     fig.tight_layout()
     KELUAR_FIG.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(KELUAR_FIG, dpi=130)
@@ -185,7 +186,7 @@ def main() -> None:
     L = []
     L.append("# Audit data Fase 1")
     L.append("")
-    L.append(f"Dibuat oleh `src/evaluation/audit_fase1.py` pada {date.today().isoformat()}. Data pengembangan 2010–2022 saja; berkas uji 2023–2025 tidak dibuka. Ambang dari `persiapan/03-gerbang-go-no-go.md` (disepakati 29 Nov 2026). Sumber kejadian: ekspor manual portal DIBI (jalur B, belum diverifikasi BNPB).")
+    L.append(f"Dibuat oleh `src/evaluation/audit_fase1.py` pada {date.today().isoformat()}. Data pengembangan {dev_txt} saja (2010–2013 dikeluarkan, deviasi 29 Nov 2026); berkas uji 2023–2025 tidak dibuka. Ambang dari `persiapan/03-gerbang-go-no-go.md` (disepakati 29 Nov 2026). Sumber kejadian: ekspor manual portal DIBI (jalur B, belum diverifikasi BNPB).")
     L.append("")
     L.append("Definisi audit: kejadian berdampak = subtipe " + ", ".join(SUBTIPE_UTAMA) + f" dengan rumah rusak ringan + sedang + berat ≥ {MIN_RUMAH_RUSAK}; digabung per kab/kota menjadi episode bila jaraknya ≤ {D_EPISODE} hari. Banjir Rob dikeluarkan (sensitivitas di bawah).")
     L.append("")

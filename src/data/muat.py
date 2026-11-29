@@ -15,7 +15,7 @@ AKAR = Path(__file__).resolve().parents[2]
 INTERIM = AKAR / "data" / "interim"
 RENCANA_ANALISIS = AKAR / "docs" / "analysis_plan.md"
 
-TAHUN_DEV = range(2010, 2023)   # 2010–2022
+TAHUN_DEV = range(2014, 2023)   # 2014–2022; 2010–2013 dikeluarkan (pelaporan dampak tidak stabil, deviation_log 2026-11-29)
 TAHUN_UJI = range(2023, 2026)   # 2023–2025; geser satu tahun bila Buku Data 2025 belum terbit (A8)
 
 BERKAS_DEV = INTERIM / "dibi_dev.parquet"
@@ -32,7 +32,7 @@ def rencana_terkunci(teks: str | None = None) -> bool:
 
 
 def muat_dibi_dev() -> pd.DataFrame:
-    """DIBI tahun pengembangan (2010–2022), semua jenis kejadian."""
+    """DIBI tahun pengembangan (TAHUN_DEV), semua jenis kejadian."""
     return pd.read_parquet(BERKAS_DEV)
 
 
