@@ -11,6 +11,7 @@ Isi saat AI dipakai, lalu ringkas menjadi bagian "Pemakaian AI" di README.
 | `src/evaluation/audit_fase1.py` revisi (29 Nov 2026) | Claude Code (Opus) | mengusulkan dan menerapkan deviasi gerbang (blok Kalimantan-Sulawesi, kriteria isian pengganti, tahun dev 2014–2022, definisi dampak = ambang BNPB) setelah disetujui tim; tiap deviasi dicatat di `deviation_log.md` | ambang BNPB dicek ke Juklak hlm. 7–8; berkas uji tidak berubah (SHA-256 sama). *(penulis: isi pemeriksaan sendiri)* |
 | `src/data/{dampak,panel}.py` (29 Nov 2026) | Claude Code (Opus) | memisahkan definisi dampak BNPB ke satu modul, membangun tabel kejadian bersih dan panel kab/kota × hari, aturan duplikat dan UTC | panel diperiksa otomatis (hari lengkap, kunci unik, semua laporan masuk panel), laporan audit identik setelah refaktor, 12 tes lulus. *(penulis: isi pemeriksaan sendiri)* |
 | `src/data/target.py`, `tests/test_target.py` (29 Nov 2026) | Claude Code (Opus) | mengusulkan definisi target (disetujui tim) dan menulis pembentukan episode serta pencocokan satu-satu | 5 tes khusus untuk batas jendela, gabung D, dan satu-satu; 17 tes lulus. *(penulis: isi pemeriksaan sendiri)* |
+| `src/features/fitur.py`, `tests/test_fitur.py` (29 Nov 2026) | Claude Code (Opus) | menulis fitur hujan, uji kebocoran masa depan, tabel korelasi dan stabilitas | tes mengubah hujan sesudah t dan memastikan fitur hari t tidak berubah; 20 tes lulus. *(penulis: isi pemeriksaan sendiri)* |
 
 ## Contoh pernyataan untuk README
 

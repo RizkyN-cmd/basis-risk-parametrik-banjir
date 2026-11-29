@@ -53,3 +53,7 @@ Satu baris per kab/kota × hari tahun pengembangan (514 × 2.556 hari). Tanpa ta
 
 Satu baris per episode: `kode_kab`, `mulai`, `akhir`, `n_hari` (hari berdampak dalam episode), `definisi` (`utama`, `longgar`, `ketat`), `D` (7 utama, 3 sensitivitas). Definisi di `docs/analysis_plan.md` butir 2. Jumlah per definisi: `outputs/tables/target_jumlah_episode.csv`.
 
+## Fitur (`data/interim/fitur_dev.parquet`, `src/features/fitur.py`)
+
+Kunci `kode_kab`, `tanggal` (tahun pengembangan). Daftar fitur, kelompok, status operasional, dan alasannya: `outputs/tables/fitur_daftar.csv`. Semua fitur hari t hanya memakai hujan sampai t (diuji di `tests/test_fitur.py`); `awal_4_30` dan `api` tidak memakai hujan t−3..t. `h3_pctl` dan `h3_rasio_p99` memakai sebaran hujan kab/kota sendiri di tahun pengembangan (tanpa label). Fitur `_final` tidak operasional (latensi IMERG Final ±3,5 bulan), hanya untuk sensitivitas. Korelasi antar fitur: `outputs/tables/fitur_korelasi.csv`; stabilitas antar kelompok pulau: `outputs/tables/fitur_stabilitas_pulau.csv`.
+

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Konteks
 
-Proyek riset dua orang: mengukur **basis risk** pemicu asuransi parametrik banjir di tingkat kab/kota Indonesia, membandingkan tiga tingkat pemicu pada **anggaran bayar yang sama**: T1 ambang hujan sederhana, T2 gabungan (A pemicu ganda, B ambang adaptif), T3 ML penuh (LightGBM), plus regresi logistik sebagai referensi. Status: gerbang Fase 1 **GO** (29 Nov 2026); tahun pengembangan 2015, 2017–2022, uji 2023–2025; definisi dampak audit = ambang BNPB (lihat `docs/deviation_log.md`). Fase 2 selesai (panel kab/kota × hari); Fase 3 selesai (target di `analysis_plan.md` butir 2–3, `src/data/target.py`, termasuk fungsi `cocokkan`); berikutnya Fase 4 (fitur). Definisi dampak ada di `src/data/dampak.py`, satu sumber untuk semua skrip.
+Proyek riset dua orang: mengukur **basis risk** pemicu asuransi parametrik banjir di tingkat kab/kota Indonesia, membandingkan tiga tingkat pemicu pada **anggaran bayar yang sama**: T1 ambang hujan sederhana, T2 gabungan (A pemicu ganda, B ambang adaptif), T3 ML penuh (LightGBM), plus regresi logistik sebagai referensi. Status: gerbang Fase 1 **GO** (29 Nov 2026); tahun pengembangan 2015, 2017–2022, uji 2023–2025; definisi dampak audit = ambang BNPB (lihat `docs/deviation_log.md`). Fase 2 selesai (panel kab/kota × hari); Fase 3 selesai (target di `analysis_plan.md` butir 2–3, `src/data/target.py`, termasuk fungsi `cocokkan`); Fase 4 selesai (`src/features/fitur.py`, daftar di `outputs/tables/fitur_daftar.csv`); berikutnya Fase 5 (lengkapi dan kunci `analysis_plan.md`). Definisi dampak ada di `src/data/dampak.py`, satu sumber untuk semua skrip.
 
 Dokumen internal (tidak di-commit): `RENCANA.md` (rencana lengkap, Fase 0–12), `persiapan/01-analisis-rencana.md` (butir metode A1–A9 yang harus diputuskan, temuan data B1–B9), `persiapan/02-unduhan-manual.md`, `persiapan/03-gerbang-go-no-go.md`, `docs/decisions.md`. Baca dokumen itu sebelum mengerjakan desain atau data.
 
@@ -44,6 +44,7 @@ python -m venv .venv
 .venv\Scripts\python src/features/hujan_kabkota.py late    # hujan harian per kab/kota (juga: final)
 .venv\Scripts\python src/data/panel.py                     # tabel kejadian + panel kab/kota × hari (dev)
 .venv\Scripts\python src/data/target.py                    # episode target 3 definisi × D (Fase 3)
+.venv\Scripts\python src/features/fitur.py               # fitur hujan tanpa kebocoran (Fase 4)
 .venv\Scripts\python src/evaluation/cek_buku_data.py       # cek DIBI vs Buku Data
 .venv\Scripts\python src/evaluation/audit_fase1.py         # audit gerbang Fase 1
 .venv\Scripts\python -m pytest tests                          # satu tes: pytest tests/test_x.py::nama_tes

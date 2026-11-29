@@ -1,0 +1,17 @@
+fitur,kelompok,operasional,alasan
+h1,dasar,True,hujan hari t
+h3,dasar,True,akumulasi 3 hari t−2..t; dasar pemicu T1
+h7,dasar,True,akumulasi 7 hari
+h14,dasar,True,akumulasi 14 hari
+maks1_7,dasar,True,hujan harian maksimum 7 hari terakhir
+maks3_4,dasar,True,"akumulasi 3 hari maksimum di [t−3, t] (ukuran gerbang)"
+awal_4_30,kondisi_awal,True,"hujan t−30..t−4 (proxy kejenuhan tanah, di luar jendela kejadian)"
+api,kondisi_awal,True,"antecedent precipitation index, peluruhan 0,9/hari, sampai t−1"
+h3_pctl,relatif,True,"persentil h3 terhadap klimatologi kab/kota sendiri (tahun dev, tanpa label)"
+h3_rasio_p99,relatif,True,h3 dibagi persentil 99 h3 kab/kota (tahun dev)
+bulan,musim,True,bulan kalender
+musim_hujan,musim,True,1 bila bulan November–April
+doy_sin,musim,True,sin hari dalam tahun
+doy_cos,musim,True,cos hari dalam tahun
+h3_final,sensitivitas,False,h3 dari IMERG Final (tidak operasional)
+awal_4_30_final,sensitivitas,False,awal_4_30 dari IMERG Final (tidak operasional)
