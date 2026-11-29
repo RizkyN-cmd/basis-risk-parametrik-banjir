@@ -1,6 +1,6 @@
 # Rencana analisis
 
-> **STATUS: DIKUNCI 2026-11-29.** Sesudahnya, perubahan hanya lewat `deviation_log.md`. Butir bertanda (disetujui tim 29 Nov 2026) adalah pilihan baru yang belum tercatat di `docs/decisions.md` dan perlu diperiksa tim sebelum dikunci.
+> **STATUS: DIKUNCI 2026-11-29.** Perubahan sesudah tanggal ini hanya lewat `deviation_log.md`. Butir bertanda "(disetujui tim 29 Nov 2026)" adalah pilihan baru Fase 5 yang disetujui tim sebelum penguncian. Berkas uji dibuka sekali, sesudah semua model final siap, dan tanggal pembukaannya dicatat.
 
 Dikunci: 2026-11-29 Oleh: Rizky dan ____________ (nama rekan tim menyusul; persetujuan disampaikan lewat Rizky)
 
