@@ -16,6 +16,7 @@ Isi saat AI dipakai, lalu ringkas menjadi bagian "Pemakaian AI" di README.
 | `src/models/{spasial,sensitivitas,t3_jelaskan,uji_akhir}.py` (29 Nov 2026) | Claude Code (Opus) | spatial CV + H3, 10 uji sensitivitas, kalibrasi isotonik + SHAP, model final dan evaluasi uji akhir | uji kering pada tahun dev 2022 sebelum membuka data uji; pembentukan episode ulang dicek sama persis dengan Fase 3; SHA-256 berkas uji dicek saat dibuka. *(penulis: isi pemeriksaan sendiri)* |
 | `src/pricing/premi.py` (29 Nov 2026) | Claude Code (Opus) | pricing ilustratif: burning cost, Poisson vs Binomial Negatif, loading SD α = 0,1, TVaR 95%, bootstrap tahun | dasar harga dari pemicu OOF dev, bukan data uji. *(penulis: isi pemeriksaan sendiri)* |
 | `paper/draf_paper.md`, `src/evaluation/gambar_paper.py` (30 Nov 2026) | Claude Code (Opus) | menulis draf 1 paper dari keluaran kode; tinjauan pustaka hanya kerangka (literatur belum dibaca) | tiap angka di draf dicocokkan dengan tabel keluaran yang dirujuk. *(penulis: tulis ulang dengan kata sendiri dan periksa)* |
+| `paper/draf_paper.md` tinjauan pustaka, `paper/draf_paper.pdf` (30 Nov 2026) | Claude Code (Opus) + Consensus | mencari 29 rujukan lewat Consensus dan menulis tinjauan pustaka hanya dari abstrak; membuat PDF dengan pandoc | kutipan di teks dicocokkan dengan daftar pustaka; naskah lengkap dan DOI belum dicek. *(penulis: baca naskah asli sebelum menyitasi)* |
 
 ## Contoh pernyataan untuk README
 

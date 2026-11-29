@@ -1,6 +1,6 @@
 # Mengukur Basis Risk Pemicu Asuransi Parametrik Banjir Tingkat Kabupaten/Kota di Indonesia: Pemicu Sederhana, Model Gabungan, dan Machine Learning
 
-*Draf 1 (30 Nov 2026). Semua angka berasal dari keluaran kode di `outputs/`; sumber tiap angka disebut di kurung siku. Bagian bertanda [TODO] belum ditulis. Tinjauan pustaka hanya kerangka: literatur belum dibaca utuh, jadi tidak ada klaim tentang isi paper lain.*
+*Draf 2 (30 Nov 2026). Semua angka berasal dari keluaran kode di `outputs/`; sumber tiap angka disebut di kurung siku. Bagian bertanda [TODO] belum ditulis. Tinjauan pustaka disusun dari abstrak hasil pencarian Consensus; naskah lengkap belum dibaca.*
 
 ## Abstrak
 
@@ -8,20 +8,42 @@ Asuransi parametrik membayar otomatis ketika indeks melewati ambang, tetapi pemb
 
 ## 1. Pendahuluan
 
-- Konteks: skema pembiayaan risiko bencana dan asuransi parametrik di Indonesia [TODO: sumber resmi, dibaca dulu].
+- Konteks: pembiayaan bencana di Indonesia masih didominasi bantuan pascabencana dari APBN/APBD yang bersifat reaktif, dan literatur kebijakan mendorong pergeseran ke pembiayaan berlapis (risk layering) termasuk asuransi parametrik (Soetanto dkk., 2020; Bani, 2026; Harun, 2026). Pemerintah daerah bergantung pada dana kontinjensi yang sering tidak cukup dan terlambat (Soetanto dkk., 2020). [TODO: tambah dokumen resmi strategi pembiayaan risiko bencana pemerintah.]
 - Masalah: basis risk, yaitu pembayaran tanpa kerugian (false payout) dan kerugian tanpa pembayaran (missed payout).
 - Pertanyaan riset (rencana analisis butir 1): RQ1 besar basis risk pemicu sederhana; RQ2 apakah model gabungan dan ML menurunkannya pada anggaran sama; RQ3 dampaknya ke premi dan harga dalam transparansi.
 - Kontribusi: kerangka pengukuran dengan data publik dan desain terkunci di muka, serta bukti empiris seberapa jauh kerumitan model perlu ditambah. Analisis ini independen, **melengkapi** dan tidak mengklaim lebih baik dari produk resmi mana pun.
 
-## 2. Tinjauan pustaka (kerangka)
+## 2. Tinjauan pustaka
 
-[TODO: tulis sesudah membaca naskah lengkap dari `persiapan/04-daftar-pustaka.md`; ambil DOI dari penerbit.]
+*Disusun dari pencarian Consensus (30 Nov 2026); isi diambil dari abstrak saja. Sebelum naskah final, baca naskah lengkap tiap rujukan dan ambil DOI dari penerbit.*
 
-1. Asuransi indeks dan basis risk: definisi, dekomposisi, dampak pada permintaan.
-2. Desain indeks dan pemicu banjir; pilihan data hujan.
-3. Machine learning dalam desain indeks.
-4. Kinerja GPM IMERG di Indonesia (pesisir, pegunungan, hujan ekstrem).
-5. Celah: perbandingan tingkat kerumitan pemicu pada anggaran sama, dengan desain terkunci dan data uji yang dipakai sekali.
+### 2.1 Basis risk dalam asuransi indeks
+
+Basis risk adalah ketidakcocokan antara pembayaran berbasis indeks dan kerugian nyata, yang muncul sebagai kerugian tanpa pembayaran atau pembayaran tanpa kerugian (Gao dkk., 2025). Tinjauan global Clement dkk. (2018) mengaitkan rendahnya penyerapan asuransi indeks dengan basis risk dan merekomendasikan cara sistematis untuk mengukur besarnya. Ukuran yang lazim dipakai adalah peluang negatif palsu, yaitu peluang tertanggung rugi tetapi tidak dibayar; pada asuransi padang rumput berbasis hujan di California, peluang ini 31–46% untuk satu interval cakupan (Keller dkk., 2022). Morsink dkk. (2016) mengusulkan indikator keandalan yang bisa dipakai pemangku kepentingan tanpa banyak pengetahuan teknis, termasuk peluang basis risk katastropik. Basis risk juga bisa didekomposisi: Stigler dkk. (2023) memisahkan risiko zona (keragaman di dalam wilayah asuransi) dari risiko desain (kurang akuratnya indeks) dan menunjukkan bahwa keragaman lokal yang besar membatasi indeks apa pun. Jensen dkk. (2016) menemukan bahwa pemegang polis asuransi ternak berbasis indeks di Kenya masih menanggung rata-rata 69% risiko awal mereka. Dari sisi portofolio, Gao dkk. (2025) menunjukkan lewat simulasi bahwa basis risk portofolio dan volatilitasnya turun ketika jumlah kontrak bertambah.
+
+Studi ini memakai dua sisi basis risk tersebut (missed payout rate dan false payout share) pada satuan episode banjir, dengan pembanding acak dan oracle agar besarnya bisa ditafsirkan.
+
+### 2.2 Desain pemicu asuransi parametrik banjir
+
+Tinjauan Zhou dkk. (2026) mencatat bahwa indeks banjir berkembang dari indikator bahaya tunggal ke indeks gabungan bahaya dan kerugian; indeks berbasis hujan cocok untuk penerapan regional karena cepat memicu, sedangkan basis risk terutama berasal dari galat indeks, ketidaksesuaian skala ruang, dan ambang yang tidak tepat. Figueiredo dkk. (2018) mengusulkan kerangka pemicu probabilistik berbasis regresi logistik dengan data hujan grid untuk bencana banjir di Jamaika. Vecere dkk. (2021) membangun model deteksi kejadian banjir dari hujan satelit untuk Filipina dan memilih konfigurasi yang meminimalkan ketidakcocokan antara kejadian termodelkan dan kejadian nyata. Steinmann dkk. (2023) menyediakan kerangka terbuka untuk merancang skema parametrik dan mengukur basis risk secara sistematis. Pilihan data sangat menentukan: Saunders dkk. (2025) menunjukkan bahwa dalam simulasi program di Bangladesh, indeks hujan hanya memicu pada satu dari dua banjir terburuk, sedangkan indeks tinggi muka air sungai dan luas genangan satelit memicu pada keduanya; Benami dkk. (2025) menemukan bahwa resolusi spasial data hujan yang lebih halus mengubah keputusan bayar pada 13% kasus. Papagiannaki dkk. (2022) menetapkan ambang hujan 24 jam tingkat kotamadya untuk kerugian banjir dengan kurva ROC. Di Indonesia, Awaloedin (2025) merancang pemicu dan premi banjir Jakarta dengan teori nilai ekstrem dan vine copula.
+
+Studi ini berbeda dari karya-karya tersebut dalam dua hal: membandingkan beberapa tingkat kerumitan pemicu pada anggaran bayar yang sama, dan mengunci desain sebelum data uji dibuka.
+
+### 2.3 Machine learning dalam asuransi indeks
+
+Beberapa studi melaporkan bahwa machine learning dapat menurunkan basis risk. Cesarini dkk. (2021) melaporkan bahwa jaringan saraf dan support vector machine dengan data hujan dan kelembapan tanah memberikan perbaikan kuat dibanding regresi logistik untuk deteksi banjir dan kekeringan di Republik Dominika; Hernández-Rojas dkk. (2023) menemukan jaringan saraf lebih baik daripada regresi logistik dengan catatan banjir sebagai proxy kerugian di Kolombia; Chen dkk. (2023) merancang kontrak indeks berbasis jaringan saraf yang menurunkan basis risk dan premi. Namun Schmidt dkk. (2021) mencatat bahwa sebagian besar variasi hasil panen tingkat petani tetap tidak tertangkap model berbasis data cuaca saja, sehingga basis risk yang cukup tinggi tetap tersisa. Tinjauan Wijesena dkk. (2025a) menyarankan agar penelitian menyeimbangkan kerumitan model dengan transparansi, dan Wijesena dkk. (2025b) memakai model pengganti (GLM) untuk menjaga transparansi indeks berbasis jaringan saraf.
+
+Studi ini menguji pertanyaan yang sama dengan desain yang lebih ketat (anggaran bayar sama, ambang dari skor out-of-fold, satu kali uji) dan secara eksplisit mengukur harga transparansi.
+
+### 2.4 Hujan satelit IMERG di Indonesia
+
+Ramadhan dkk. (2022a) memvalidasi IMERG Early, Late, dan Final terhadap penakar hujan di Benua Maritim Indonesia (2016–2020): korelasi harian 0,39–0,44, peluang deteksi hujan harian di atas 0,8 tetapi rasio alarm palsu cukup tinggi, akurasi menurun di dataran tinggi, dan perbedaan antara Early, Late, dan Final kecil. Untuk indeks hujan ekstrem, IMERG Late sedikit lebih baik daripada Early dan Final, tetapi perbedaannya tidak signifikan (Ramadhan dkk., 2022b). Studi lokal menunjukkan IMERG cenderung meremehkan hujan harian dan kejadian berintensitas tinggi (Setiyowati dkk., 2025; Ansori dkk., 2026). Da Silva dkk. (2021) menunjukkan bahwa keragaman hujan ekstrem di dalam satu sel grid menimbulkan galat sampling besar bila sel dibandingkan dengan satu stasiun.
+
+Temuan ini relevan untuk studi ini: pemicu dibangun dari hujan harian rata-rata kab/kota, sehingga keterbatasan IMERG pada skala harian dan hujan ekstrem langsung menjadi bagian dari basis risk yang diukur.
+
+### 2.5 Celah penelitian
+
+Literatur di atas mengukur basis risk, mengusulkan pemicu, atau melaporkan keunggulan ML, tetapi jarang membandingkan tingkat kerumitan pemicu (aturan ambang, model gabungan, ML penuh) pada anggaran bayar yang sama, dengan desain yang dikunci di muka dan data uji yang dipakai sekali, untuk banjir tingkat kabupaten/kota di Indonesia dengan data publik. Studi ini **melengkapi** literatur tersebut dengan perbandingan itu.
 
 ## 3. Data dan metode
 
@@ -96,7 +118,7 @@ Setelah kalibrasi isotonik, Brier T3 0,0217 vs 0,0224 untuk prediksi rata-rata t
 - **Biaya per pembayaran tepat tidak berubah**, sedangkan T3 menambah ketidakstabilan bayar tahunan (SD 385 vs 120). Untuk anggaran daerah, pemicu sederhana lebih mudah direncanakan.
 - **Dari mana basis risk datang.** Melebarkan jendela pencocokan menurunkan missed rate lebih banyak (±5 pp) daripada mengganti model, dan hujan Final tidak lebih baik dari Late. Ini konsisten dengan dugaan bahwa ketidakcocokan tanggal laporan dan resolusi hujan harian rata-rata kab/kota lebih menentukan daripada bentuk aturan; dugaan ini belum diuji langsung.
 - **Implikasi perancang skema**: [TODO] perbaiki data dampak dan indeks hujan (resolusi, durasi, pembobotan lokasi rawan) sebelum menambah kerumitan model.
-- Perbandingan dengan literatur: [TODO sesudah membaca].
+- Perbandingan dengan literatur: studi sebelumnya melaporkan perbaikan ML yang kuat atas regresi logistik (Cesarini dkk., 2021; Hernández-Rojas dkk., 2023), sedangkan di sini perbaikannya kecil pada anggaran bayar yang sama. Perbedaan desain (anggaran sama, skor out-of-fold, uji sekali, ukuran praktis SESOI) mungkin menjelaskan sebagian; temuan ini lebih dekat dengan catatan Schmidt dkk. (2021) bahwa basis risk tinggi tetap tersisa bila indeks hanya bergantung pada data cuaca, dan dengan Saunders dkk. (2025) yang menunjukkan indeks hujan dapat melewatkan banjir besar. [Perlu dicek ke naskah lengkap.]
 
 ## 6. Keterbatasan
 
@@ -110,6 +132,39 @@ Setelah kalibrasi isotonik, Brier T3 0,0217 vs 0,0224 untuk prediksi rata-rata t
 ## 7. Kesimpulan
 
 [TODO: 1 paragraf, mengikuti 4.1–4.6.]
+
+## Daftar pustaka
+
+*Diambil dari hasil pencarian Consensus (judul, penulis pertama, tahun, jurnal). DOI belum diverifikasi; cek ke penerbit sebelum naskah final.*
+
+- Ansori, M. B., dkk. (2026). A Comprehensive Evaluation of GPM IMERG Satellite Rainfall Data Across Multiple Temporal and Spatial Scales for Sustainable Flood Risk Management in East Java, Indonesia. *Sustainability*.
+- Awaloedin, M. (2025). Integration of Extreme Value Models and Vine Copula for Urban Flood Parametric Insurance Premium. *STATISTIKA Journal of Theoretical Statistics and Its Applications*.
+- Bani, P. (2026). From Social Assistance to Disaster Insurance Schemes: The Evolution of Financing Policy Disaster Risk from the Perspective of Narrative Literature Review. *Indonesian Economic Review*.
+- Benami, E., dkk. (2025). Rain check: how data details influence payout determinations in a U.S. rainfall index insurance program. *Agricultural and Resource Economics Review*.
+- Cesarini, L., dkk. (2021). The potential of machine learning for weather index insurance. *Natural Hazards and Earth System Sciences*.
+- Chen, Z., dkk. (2023). Managing Weather Risk with a Neural Network-Based Index Insurance. *Management Science*.
+- Clement, K. Y., dkk. (2018). A global review of the impact of basis risk on the functioning of and demand for index insurance. *International Journal of Disaster Risk Reduction*.
+- Da Silva, N. A., dkk. (2021). Validation of GPM IMERG Extreme Precipitation in the Maritime Continent by Station and Radar Data. *Earth and Space Science*.
+- Figueiredo, R., dkk. (2018). A Probabilistic Paradigm for the Parametric Insurance of Natural Hazards. *Risk Analysis*.
+- Gao, H., dkk. (2025). Managing basis risks in weather parametric insurance: a quantitative study of diversification and key influencing factors. *The Geneva Papers on Risk and Insurance – Issues and Practice*.
+- Harun, S. M. D. (2026). Membangun Sistem Pembiayaan dan Asuransi Risiko Bencana di Indonesia. *Jurnal Pendidikan Tambusai*.
+- Hernández-Rojas, L. F., dkk. (2023). The Role of Data-Driven Methodologies in Weather Index Insurance. *Applied Sciences*.
+- Jensen, N., dkk. (2016). Index Insurance Quality and Basis Risk: Evidence from Northern Kenya. *American Journal of Agricultural Economics*.
+- Keller, J. B., dkk. (2022). Basis risk in the pasture, rangeland, and forage insurance program: Evidence from California. *American Journal of Agricultural Economics*.
+- Morsink, K., dkk. (2016). How to Measure Whether Index Insurance Provides Reliable Protection. World Bank.
+- Papagiannaki, K., dkk. (2022). Identification of Rainfall Thresholds Likely to Trigger Flood Damages across a Mediterranean Region, Based on Insurance Data and Rainfall Observations. *Water*.
+- Ramadhan, R., dkk. (2022a). Evaluation of GPM IMERG Performance Using Gauge Data over Indonesian Maritime Continent at Different Time Scales. *Remote Sensing*.
+- Ramadhan, R., dkk. (2022b). Capability of GPM IMERG Products for Extreme Precipitation Analysis over the Indonesian Maritime Continent. *Remote Sensing*.
+- Saunders, A., dkk. (2025). Sensitivity to Data Choice for Index-Based Flood Insurance. *Earth's Future*.
+- Schmidt, L., dkk. (2021). Exploring the weather-yield nexus with artificial neural networks. *Agricultural Systems*.
+- Setiyowati, Y. A., dkk. (2025). Comparison of Correlation, PBIAS and RSR between Monthly, Daily, and Hourly GPM Rainfall Data. *Jurnal Penelitian Pendidikan IPA*.
+- Soetanto, R., dkk. (2020). Developing sustainable arrangements for "proactive" disaster risk financing in Java, Indonesia. *International Journal of Disaster Resilience in the Built Environment*.
+- Steinmann, C. B., dkk. (2023). A generalized framework for designing open-source natural hazard parametric insurance. *Environment Systems and Decisions*.
+- Stigler, M., dkk. (2023). Optimal index insurance and basis risk decomposition: an application to Kenya. *American Journal of Agricultural Economics*.
+- Vecere, A., dkk. (2021). Satellite precipitation–based extreme event detection for flood index insurance. *International Journal of Disaster Risk Reduction*.
+- Wijesena, S., dkk. (2025a). Advancements in Weather Index Insurance: A Review of Data-Driven Approaches to Design, Pricing and Risk Management. *Earth Systems and Environment*.
+- Wijesena, S., dkk. (2025b). Enhancing weather index insurance through surrogate models: leveraging machine learning techniques and remote sensing data. *Environmental Research Communications*.
+- Zhou, J., dkk. (2026). A Review of Trigger Index Construction Methods for Index-Based Flood Insurance. *Water*.
 
 ## Lampiran
 
