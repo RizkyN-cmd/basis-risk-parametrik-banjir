@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Konteks
 
-Proyek riset dua orang: mengukur **basis risk** pemicu asuransi parametrik banjir di tingkat kab/kota Indonesia, membandingkan tiga tingkat pemicu pada **anggaran bayar yang sama**: T1 ambang hujan sederhana, T2 gabungan (A pemicu ganda, B ambang adaptif), T3 ML penuh (LightGBM), plus regresi logistik sebagai referensi. Status (29 Nov 2026): `analysis_plan.md` **dikunci**; Fase 6–7 selesai; **data uji 2023–2025 sudah dibuka sekali** (`outputs/hasil_uji.md`) — jangan jalankan `uji_akhir.py --uji` lagi dan jangan menyetel ulang model berdasarkan hasil uji (perubahan apa pun = deviasi). Berikutnya: Fase 8 pricing, penilaian transparansi (A9), Fase 10–11.
+Proyek riset dua orang: mengukur **basis risk** pemicu asuransi parametrik banjir di tingkat kab/kota Indonesia, membandingkan tiga tingkat pemicu pada **anggaran bayar yang sama**: T1 ambang hujan sederhana, T2 gabungan (A pemicu ganda, B ambang adaptif), T3 ML penuh (LightGBM), plus regresi logistik sebagai referensi. Status (29 Nov 2026): `analysis_plan.md` **dikunci**; Fase 6–7 selesai; **data uji 2023–2025 sudah dibuka sekali** (`outputs/hasil_uji.md`) — jangan jalankan `uji_akhir.py --uji` lagi dan jangan menyetel ulang model berdasarkan hasil uji (perubahan apa pun = deviasi). Fase 8 pricing selesai (`outputs/pricing.md`). Berikutnya: penilaian transparansi (A9), Fase 10–11.
 
 Dokumen internal (tidak di-commit): `RENCANA.md` (rencana lengkap, Fase 0–12), `persiapan/01-analisis-rencana.md` (butir metode A1–A9 yang harus diputuskan, temuan data B1–B9), `persiapan/02-unduhan-manual.md`, `persiapan/03-gerbang-go-no-go.md`, `docs/decisions.md`. Baca dokumen itu sebelum mengerjakan desain atau data.
 

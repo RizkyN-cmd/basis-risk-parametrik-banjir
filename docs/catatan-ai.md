@@ -14,6 +14,7 @@ Isi saat AI dipakai, lalu ringkas menjadi bagian "Pemakaian AI" di README.
 | `src/features/fitur.py`, `tests/test_fitur.py` (29 Nov 2026) | Claude Code (Opus) | menulis fitur hujan, uji kebocoran masa depan, tabel korelasi dan stabilitas | tes mengubah hujan sesudah t dan memastikan fitur hari t tidak berubah; 20 tes lulus. *(penulis: isi pemeriksaan sendiri)* |
 | `src/models/{kerangka,loyo,t3_lgbm}.py`, `tests/test_kerangka.py` (29 Nov 2026) | Claude Code (Opus) | menulis kerangka anggaran/pemicu/kalibrasi, evaluasi LOYO (T1, regresi logistik, T2-B, acak, oracle), dan T3 LightGBM bersarang sesuai analysis_plan terkunci | 5 tes kerangka (jeda, batas bayar, kredibilitas, kalibrasi); jumlah bayar mendekati jumlah episode (kalibrasi anggaran bekerja). *(penulis: isi pemeriksaan sendiri)* |
 | `src/models/{spasial,sensitivitas,t3_jelaskan,uji_akhir}.py` (29 Nov 2026) | Claude Code (Opus) | spatial CV + H3, 10 uji sensitivitas, kalibrasi isotonik + SHAP, model final dan evaluasi uji akhir | uji kering pada tahun dev 2022 sebelum membuka data uji; pembentukan episode ulang dicek sama persis dengan Fase 3; SHA-256 berkas uji dicek saat dibuka. *(penulis: isi pemeriksaan sendiri)* |
+| `src/pricing/premi.py` (29 Nov 2026) | Claude Code (Opus) | pricing ilustratif: burning cost, Poisson vs Binomial Negatif, loading SD α = 0,1, TVaR 95%, bootstrap tahun | dasar harga dari pemicu OOF dev, bukan data uji. *(penulis: isi pemeriksaan sendiri)* |
 
 ## Contoh pernyataan untuk README
 

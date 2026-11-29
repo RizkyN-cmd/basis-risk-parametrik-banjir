@@ -1,0 +1,5 @@
+model,E_bayar_per_tahun,SD_empiris,SD_simulasi,premi_SD_empiris,premi_CI_bawah,premi_CI_atas,loading_TVaR95_simulasi,model_frekuensi,AIC_Poisson,AIC_NegBin,bayar_tepat_per_tahun,premi_per_bayar_tepat,bayar_uji_per_tahun,bayar_uji_tepat_per_tahun
+T1 hujan 3 hari,543.0,120.446,23.607,555.045,471.888,630.183,49.035,Binomial Negatif (r = 41.9),7527.5,7527.296,95.714,5.799,633.667,141.333
+Regresi logistik,554.286,167.416,27.215,571.027,456.329,684.608,57.153,Binomial Negatif (r = 6.6),7914.551,7848.232,98.714,5.785,674.0,150.0
+T2-B ambang adaptif,559.714,146.451,25.626,574.359,472.725,679.66,53.465,Binomial Negatif (r = 13.8),7752.382,7735.441,97.714,5.878,653.667,146.333
+T3 LightGBM,549.429,384.981,33.192,587.927,325.166,866.516,69.383,Binomial Negatif (r = 2.1),8476.915,8112.819,100.857,5.829,671.0,162.667
