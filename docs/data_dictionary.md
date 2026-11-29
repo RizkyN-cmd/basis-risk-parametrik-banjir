@@ -18,6 +18,18 @@ Tanggal `fechano`/`fechames`/`fechadia`; jenis `evento` (termasuk BANJIR dan BAN
 
 `precip_mm` (hari × lat × lon, hilang = NaN), `lat`, `lon`, `time`, `time_units`.
 
+## Tabel kab/kota (`data/processed/kabkota.csv`)
+
+`kode` (Kemendagri 2025, `PP.KK`), `nama`, `kode_provinsi`, `kelompok_pulau` (Sumatra, Jawa, Bali-Nusa Tenggara, Kalimantan, Sulawesi, Maluku-Papua), `shapeID`, `shapeName` (geoBoundaries).
+
+## DIBI interim (`data/interim/dibi_dev.parquet`, `dibi_uji_TERKUNCI.parquet`)
+
+Kolom ekspor portal diganti ke nama metadata: `id`, `dt` (tanggal, jam dibuang), `minggu`, `bulan`, `tahun`, `kode_provinsi`, `provinsi`, `kode_kab`, `kabupaten`, `id_tipe_bencana`, `nama_kejadian`, `jenis_bencana`, `is_bencana`, `jumlah_kejadian`, `meninggal`, `hilang`, `luka_sakit`, `menderita_mengungsi`, `rumah_rusak_berat`, `rumah_rusak_sedang`, `rumah_rusak_ringan`, `rumah_terendam`, `pendidikan_rusak`, `rumah_ibadat_rusak`, `fasyankes_rusak`, `kantor_rusak`, `jembatan_rusak`, `berkas_sumber`.
+
+## Hujan per kab/kota (`data/interim/hujan_imerg_{late,final}.parquet`)
+
+`kode`, `tanggal` (hari UTC IMERG = 07.00–07.00 WIB), `hujan_mm` (rata-rata berbobot luas, float32).
+
 ## Dataset gabungan kabupaten × tanggal
 
 *(Fase 2)*

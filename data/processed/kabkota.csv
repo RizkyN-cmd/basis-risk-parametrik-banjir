@@ -1,0 +1,515 @@
+kode,nama,kode_provinsi,kelompok_pulau,shapeID,shapeName
+11.01,Kabupaten Aceh Selatan,11,Sumatra,22746128B12428400263117,Aceh Selatan
+11.02,Kabupaten Aceh Tenggara,11,Sumatra,22746128B65780821536148,Aceh Tenggara
+11.03,Kabupaten Aceh Timur,11,Sumatra,22746128B94735591859977,Aceh Timur
+11.04,Kabupaten Aceh Tengah,11,Sumatra,22746128B89023327523654,Aceh Tengah
+11.05,Kabupaten Aceh Barat,11,Sumatra,22746128B65593111718524,Aceh Barat
+11.06,Kabupaten Aceh Besar,11,Sumatra,22746128B90547447297479,Aceh Besar
+11.07,Kabupaten Pidie,11,Sumatra,22746128B35853530005037,Pidie
+11.08,Kabupaten Aceh Utara,11,Sumatra,22746128B43339434023645,Aceh Utara
+11.09,Kabupaten Simeulue,11,Sumatra,22746128B32199422560180,Simeulue
+11.10,Kabupaten Aceh Singkil,11,Sumatra,22746128B17710719872214,Aceh Singkil
+11.11,Kabupaten Bireuen,11,Sumatra,22746128B71427834061478,Bireuen
+11.12,Kabupaten Aceh Barat Daya,11,Sumatra,22746128B227561513795,Aceh Barat Daya
+11.13,Kabupaten Gayo Lues,11,Sumatra,22746128B71384327775718,Gayo Lues
+11.14,Kabupaten Aceh Jaya,11,Sumatra,22746128B21424895456858,Aceh Jaya
+11.15,Kabupaten Nagan Raya,11,Sumatra,22746128B8237986094994,Nagan Raya
+11.16,Kabupaten Aceh Tamiang,11,Sumatra,22746128B57620394058931,Aceh Tamiang
+11.17,Kabupaten Bener Meriah,11,Sumatra,22746128B4257100474226,Bener Meriah
+11.18,Kabupaten Pidie Jaya,11,Sumatra,22746128B77747107542596,Pidie Jaya
+11.71,Kota Banda Aceh,11,Sumatra,22746128B56363132836699,Kota Banda Aceh
+11.72,Kota Sabang,11,Sumatra,22746128B78398648082643,Kota Sabang
+11.73,Kota Lhokseumawe,11,Sumatra,22746128B88010078110453,Kota Lhokseumawe
+11.74,Kota Langsa,11,Sumatra,22746128B69628984727954,Kota Langsa
+11.75,Kota Subulussalam,11,Sumatra,22746128B20185680371825,Kota Subulussalam
+12.01,Kabupaten Tapanuli Tengah,12,Sumatra,22746128B86210793324026,Tapanuli Tengah
+12.02,Kabupaten Tapanuli Utara,12,Sumatra,22746128B99937545443202,Tapanuli Utara
+12.03,Kabupaten Tapanuli Selatan,12,Sumatra,22746128B22210082667393,Tapanuli Selatan
+12.04,Kabupaten Nias,12,Sumatra,22746128B114560941686,Nias
+12.05,Kabupaten Langkat,12,Sumatra,22746128B45262154134474,Langkat
+12.06,Kabupaten Karo,12,Sumatra,22746128B49947212525753,Karo
+12.07,Kabupaten Deli Serdang,12,Sumatra,22746128B17104196518473,Deli Serdang
+12.08,Kabupaten Simalungun,12,Sumatra,22746128B18371020983209,Simalungun
+12.09,Kabupaten Asahan,12,Sumatra,22746128B26461090721788,Asahan
+12.10,Kabupaten Labuhanbatu,12,Sumatra,22746128B75065966155231,Labuhan Batu
+12.11,Kabupaten Dairi,12,Sumatra,22746128B7455670127099,Dairi
+12.12,Kabupaten Toba,12,Sumatra,22746128B48431928866564,Toba Samosir
+12.13,Kabupaten Mandailing Natal,12,Sumatra,22746128B80893459197040,Mandailing Natal
+12.14,Kabupaten Nias Selatan,12,Sumatra,22746128B70987165350034,Nias Selatan
+12.15,Kabupaten Pakpak Bharat,12,Sumatra,22746128B12751431115951,Pakpak Bharat
+12.16,Kabupaten Humbang Hasundutan,12,Sumatra,22746128B305851071948,Humbang Hasundutan
+12.17,Kabupaten Samosir,12,Sumatra,22746128B81816662901100,Samosir
+12.18,Kabupaten Serdang Bedagai,12,Sumatra,22746128B52277249956552,Serdang Bedagai
+12.19,Kabupaten Batu Bara,12,Sumatra,22746128B96384374000902,Batu Bara
+12.20,Kabupaten Padang Lawas Utara,12,Sumatra,22746128B6160471216736,Padang Lawas Utara
+12.21,Kabupaten Padang Lawas,12,Sumatra,22746128B18337582481574,Padang Lawas
+12.22,Kabupaten Labuhanbatu Selatan,12,Sumatra,22746128B23995987640193,Labuhan Batu Selatan
+12.23,Kabupaten Labuhanbatu Utara,12,Sumatra,22746128B7095356521044,Labuhan Batu Utara
+12.24,Kabupaten Nias Utara,12,Sumatra,22746128B50601239773602,Nias Utara
+12.25,Kabupaten Nias Barat,12,Sumatra,22746128B23007358779926,Nias Barat
+12.71,Kota Medan,12,Sumatra,22746128B40654739963843,Kota Medan
+12.72,Kota Pematangsiantar,12,Sumatra,22746128B46755595316405,Kota Pematang Siantar
+12.73,Kota Sibolga,12,Sumatra,22746128B47009036461165,Kota Sibolga
+12.74,Kota Tanjungbalai,12,Sumatra,22746128B91306693093612,Kota Tanjung Balai
+12.75,Kota Binjai,12,Sumatra,22746128B66679629138785,Kota Binjai
+12.76,Kota Tebing Tinggi,12,Sumatra,22746128B29639616204280,Kota Tebing Tinggi
+12.77,Kota Padangsidimpuan,12,Sumatra,22746128B81378642761445,Kota Padangsidimpuan
+12.78,Kota Gunungsitoli,12,Sumatra,22746128B74256869593133,Kota Gunungsitoli
+13.01,Kabupaten Pesisir Selatan,13,Sumatra,22746128B35993392452682,Pesisir Selatan
+13.02,Kabupaten Solok,13,Sumatra,22746128B59065860162276,Solok
+13.03,Kabupaten Sijunjung,13,Sumatra,22746128B5140836931072,Sijunjung
+13.04,Kabupaten Tanah Datar,13,Sumatra,22746128B43985885623603,Tanah Datar
+13.05,Kabupaten Padang Pariaman,13,Sumatra,22746128B3683779023382,Padang Pariaman
+13.06,Kabupaten Agam,13,Sumatra,22746128B89220130199878,Agam
+13.07,Kabupaten Lima Puluh Kota,13,Sumatra,22746128B97954273808268,Lima Puluh Kota
+13.08,Kabupaten Pasaman,13,Sumatra,22746128B82897046958257,Pasaman
+13.09,Kabupaten Kepulauan Mentawai,13,Sumatra,22746128B86355072671334,Kepulauan Mentawai
+13.10,Kabupaten Dharmasraya,13,Sumatra,22746128B7219534805401,Dharmasraya
+13.11,Kabupaten Solok Selatan,13,Sumatra,22746128B25846553351835,Solok Selatan
+13.12,Kabupaten Pasaman Barat,13,Sumatra,22746128B95220206981522,Pasaman Barat
+13.71,Kota Padang,13,Sumatra,22746128B51925287869213,Kota Padang
+13.72,Kota Solok,13,Sumatra,22746128B30699524960223,Kota Solok
+13.73,Kota Sawahlunto,13,Sumatra,22746128B93370341632229,Kota Sawah Lunto
+13.74,Kota Padang Panjang,13,Sumatra,22746128B34977061629525,Kota Padang Panjang
+13.75,Kota Bukittinggi,13,Sumatra,22746128B12322141134935,Kota Bukittinggi
+13.76,Kota Payakumbuh,13,Sumatra,22746128B75816793285642,Kota Payakumbuh
+13.77,Kota Pariaman,13,Sumatra,22746128B94413576870843,Kota Pariaman
+14.01,Kabupaten Kampar,14,Sumatra,22746128B8837306932395,Kampar
+14.02,Kabupaten Indragiri Hulu,14,Sumatra,22746128B72920479258091,Indragiri Hulu
+14.03,Kabupaten Bengkalis,14,Sumatra,22746128B45456061674897,Bengkalis
+14.04,Kabupaten Indragiri Hilir,14,Sumatra,22746128B36468792556341,Indragiri Hilir
+14.05,Kabupaten Pelalawan,14,Sumatra,22746128B44055596539945,Pelalawan
+14.06,Kabupaten Rokan Hulu,14,Sumatra,22746128B35208725321264,Rokan Hulu
+14.07,Kabupaten Rokan Hilir,14,Sumatra,22746128B71759944188311,Rokan Hilir
+14.08,Kabupaten Siak,14,Sumatra,22746128B48036345674071,Siak
+14.09,Kabupaten Kuantan Singingi,14,Sumatra,22746128B8182037452639,Kuantan Singingi
+14.10,Kabupaten Kepulauan Meranti,14,Sumatra,22746128B32802105420608,Kepulauan Meranti
+14.71,Kota Pekanbaru,14,Sumatra,22746128B3549150233660,Kota Pekanbaru
+14.72,Kota Dumai,14,Sumatra,22746128B18875576502901,Kota Dumai
+15.01,Kabupaten Kerinci,15,Sumatra,22746128B64633952285861,Kerinci
+15.02,Kabupaten Merangin,15,Sumatra,22746128B71403115718321,Merangin
+15.03,Kabupaten Sarolangun,15,Sumatra,22746128B44731308508060,Sarolangun
+15.04,Kabupaten Batanghari,15,Sumatra,22746128B80000441774097,Batang Hari
+15.05,Kabupaten Muaro Jambi,15,Sumatra,22746128B29274337249674,Muaro Jambi
+15.06,Kabupaten Tanjung Jabung Barat,15,Sumatra,22746128B97653119007289,Tanjung Jabung Barat
+15.07,Kabupaten Tanjung Jabung Timur,15,Sumatra,22746128B13468366985120,Tanjung Jabung Timur
+15.08,Kabupaten Bungo,15,Sumatra,22746128B28569646979400,Bungo
+15.09,Kabupaten Tebo,15,Sumatra,22746128B61304276790881,Tebo
+15.71,Kota Jambi,15,Sumatra,22746128B99667418524197,Kota Jambi
+15.72,Kota Sungai Penuh,15,Sumatra,22746128B31453944142504,Kota Sungai Penuh
+16.01,Kabupaten Ogan Komering Ulu,16,Sumatra,22746128B55651065226017,Ogan Komering Ulu
+16.02,Kabupaten Ogan Komering Ilir,16,Sumatra,22746128B6554957987252,Ogan Komering Ilir
+16.03,Kabupaten Muara Enim,16,Sumatra,22746128B32446581498560,Muara Enim
+16.04,Kabupaten Lahat,16,Sumatra,22746128B84107388414918,Lahat
+16.05,Kabupaten Musi Rawas,16,Sumatra,22746128B56500782521831,Musi Rawas
+16.06,Kabupaten Musi Banyuasin,16,Sumatra,22746128B84212736337013,Musi Banyuasin
+16.07,Kabupaten Banyuasin,16,Sumatra,22746128B71070720422540,Banyu Asin
+16.08,Kabupaten Ogan Komering Ulu Timur,16,Sumatra,22746128B29719145941035,Ogan Komering Ulu Timur
+16.09,Kabupaten Ogan Komering Ulu Selatan,16,Sumatra,22746128B38683854456350,Ogan Komering Ulu Selatan
+16.10,Kabupaten Ogan Ilir,16,Sumatra,22746128B50783491652131,Ogan Ilir
+16.11,Kabupaten Empat Lawang,16,Sumatra,22746128B47089116764549,Empat Lawang
+16.12,Kabupaten Penukal Abab Lematang Ilir,16,Sumatra,22746128B2393542990028,Penukal Abab Lematang Ilir
+16.13,Kabupaten Musi Rawas Utara,16,Sumatra,22746128B26074251210079,Musi Rawas Utara
+16.71,Kota Palembang,16,Sumatra,22746128B87825164980488,Kota Palembang
+16.72,Kota Pagar Alam,16,Sumatra,22746128B19740076763731,Kota Pagar Alam
+16.73,Kota Lubuk Linggau,16,Sumatra,22746128B74548717001691,Kota Lubuklinggau
+16.74,Kota Prabumulih,16,Sumatra,22746128B13695709263199,Kota Prabumulih
+17.01,Kabupaten Bengkulu Selatan,17,Sumatra,22746128B78254403614329,Bengkulu Selatan
+17.02,Kabupaten Rejang Lebong,17,Sumatra,22746128B47928451075254,Rejang Lebong
+17.03,Kabupaten Bengkulu Utara,17,Sumatra,22746128B39887218554518,Bengkulu Utara
+17.04,Kabupaten Kaur,17,Sumatra,22746128B79405855452274,Kaur
+17.05,Kabupaten Seluma,17,Sumatra,22746128B87861638449066,Seluma
+17.06,Kabupaten Mukomuko,17,Sumatra,22746128B39825953538573,Mukomuko
+17.07,Kabupaten Lebong,17,Sumatra,22746128B6914990948320,Lebong
+17.08,Kabupaten Kepahiang,17,Sumatra,22746128B30869437307727,Kepahiang
+17.09,Kabupaten Bengkulu Tengah,17,Sumatra,22746128B16836972822517,Bengkulu Tengah
+17.71,Kota Bengkulu,17,Sumatra,22746128B322693337562,Kota Bengkulu
+18.01,Kabupaten Lampung Selatan,18,Sumatra,22746128B4401734887211,Lampung Selatan
+18.02,Kabupaten Lampung Tengah,18,Sumatra,22746128B57273633041967,Lampung Tengah
+18.03,Kabupaten Lampung Utara,18,Sumatra,22746128B16659764843822,Lampung Utara
+18.04,Kabupaten Lampung Barat,18,Sumatra,22746128B74428971192525,Lampung Barat
+18.05,Kabupaten Tulang Bawang,18,Sumatra,22746128B49188423555547,Tulangbawang
+18.06,Kabupaten Tanggamus,18,Sumatra,22746128B69666188283297,Tanggamus
+18.07,Kabupaten Lampung Timur,18,Sumatra,22746128B49036162018248,Lampung Timur
+18.08,Kabupaten Way Kanan,18,Sumatra,22746128B8708218473228,Way Kanan
+18.09,Kabupaten Pesawaran,18,Sumatra,22746128B94381737455512,Pesawaran
+18.10,Kabupaten Pringsewu,18,Sumatra,22746128B80903663444835,Pringsewu
+18.11,Kabupaten Mesuji,18,Sumatra,22746128B5734020897269,Mesuji
+18.12,Kabupaten Tulang Bawang Barat,18,Sumatra,22746128B7348236235073,Tulang Bawang Barat
+18.13,Kabupaten Pesisir Barat,18,Sumatra,22746128B87029922352837,Pesisir Barat
+18.71,Kota Bandar Lampung,18,Sumatra,22746128B13880384963573,Kota Bandar Lampung
+18.72,Kota Metro,18,Sumatra,22746128B64737377738458,Kota Metro
+19.01,Kabupaten Bangka,19,Sumatra,22746128B27585215741432,Bangka
+19.02,Kabupaten Belitung,19,Sumatra,22746128B80009106787015,Belitung
+19.03,Kabupaten Bangka Selatan,19,Sumatra,22746128B19321376976921,Bangka Selatan
+19.04,Kabupaten Bangka Tengah,19,Sumatra,22746128B66707258567489,Bangka Tengah
+19.05,Kabupaten Bangka Barat,19,Sumatra,22746128B47433230053131,Bangka Barat
+19.06,Kabupaten Belitung Timur,19,Sumatra,22746128B98690900191937,Belitung Timur
+19.71,Kota Pangkal Pinang,19,Sumatra,22746128B92282941938888,Kota Pangkal Pinang
+21.01,Kabupaten Bintan,21,Sumatra,22746128B62804497316712,Bintan
+21.02,Kabupaten Karimun,21,Sumatra,22746128B38340908247842,Karimun
+21.03,Kabupaten Natuna,21,Sumatra,22746128B6637644559706,Natuna
+21.04,Kabupaten Lingga,21,Sumatra,22746128B41866695352092,Lingga
+21.05,Kabupaten Kepulauan Anambas,21,Sumatra,22746128B99951880476592,Kepulauan Anambas
+21.71,Kota Batam,21,Sumatra,22746128B16651418017337,Kota Batam
+21.72,Kota Tanjung Pinang,21,Sumatra,22746128B73074683492420,Kota Tanjung Pinang
+31.01,Kabupaten Administrasi Kepulauan Seribu,31,Jawa,22746128B63742079715926,Kepulauan Seribu
+31.71,Kota Administrasi Jakarta Pusat,31,Jawa,22746128B21128962092426,Kota Jakarta Pusat
+31.72,Kota Administrasi Jakarta Utara,31,Jawa,22746128B85966169947265,Kota Jakarta Utara
+31.73,Kota Administrasi Jakarta Barat,31,Jawa,22746128B58252967349746,Kota Jakarta Barat
+31.74,Kota Administrasi Jakarta Selatan,31,Jawa,22746128B93686700937380,Kota Jakarta Selatan
+31.75,Kota Administrasi Jakarta Timur,31,Jawa,22746128B5353616278909,Kota Jakarta Timur
+32.01,Kabupaten Bogor,32,Jawa,22746128B99423643145371,Bogor
+32.02,Kabupaten Sukabumi,32,Jawa,22746128B66929526216355,Sukabumi
+32.03,Kabupaten Cianjur,32,Jawa,22746128B34542084533901,Cianjur
+32.04,Kabupaten Bandung,32,Jawa,22746128B73297609500416,Bandung
+32.05,Kabupaten Garut,32,Jawa,22746128B66421464971893,Garut
+32.06,Kabupaten Tasikmalaya,32,Jawa,22746128B89217704079934,Tasikmalaya
+32.07,Kabupaten Ciamis,32,Jawa,22746128B17121530580660,Ciamis
+32.08,Kabupaten Kuningan,32,Jawa,22746128B44289127403365,Kuningan
+32.09,Kabupaten Cirebon,32,Jawa,22746128B77544549346240,Cirebon
+32.10,Kabupaten Majalengka,32,Jawa,22746128B87647472826371,Majalengka
+32.11,Kabupaten Sumedang,32,Jawa,22746128B19624873108228,Sumedang
+32.12,Kabupaten Indramayu,32,Jawa,22746128B59462811669242,Indramayu
+32.13,Kabupaten Subang,32,Jawa,22746128B90150108137034,Subang
+32.14,Kabupaten Purwakarta,32,Jawa,22746128B43709097539954,Purwakarta
+32.15,Kabupaten Karawang,32,Jawa,22746128B53840275251202,Karawang
+32.16,Kabupaten Bekasi,32,Jawa,22746128B74302729610221,Bekasi
+32.17,Kabupaten Bandung Barat,32,Jawa,22746128B79756617117888,Bandung Barat
+32.18,Kabupaten Pangandaran,32,Jawa,22746128B59857718615465,Pangandaran
+32.71,Kota Bogor,32,Jawa,22746128B63896883204987,Kota Bogor
+32.72,Kota Sukabumi,32,Jawa,22746128B82825120895999,Kota Sukabumi
+32.73,Kota Bandung,32,Jawa,22746128B71762235135177,Kota Bandung
+32.74,Kota Cirebon,32,Jawa,22746128B80288264799633,Kota Cirebon
+32.75,Kota Bekasi,32,Jawa,22746128B54763839112631,Kota Bekasi
+32.76,Kota Depok,32,Jawa,22746128B73481124779947,Kota Depok
+32.77,Kota Cimahi,32,Jawa,22746128B53430054982428,Kota Cimahi
+32.78,Kota Tasikmalaya,32,Jawa,22746128B57000549481658,Kota Tasikmalaya
+32.79,Kota Banjar,32,Jawa,22746128B64728543729693,Kota Banjar
+33.01,Kabupaten Cilacap,33,Jawa,22746128B37209370352000,Cilacap
+33.02,Kabupaten Banyumas,33,Jawa,22746128B18933963724988,Banyumas
+33.03,Kabupaten Purbalingga,33,Jawa,22746128B86887436396051,Purbalingga
+33.04,Kabupaten Banjarnegara,33,Jawa,22746128B31481808975183,Banjarnegara
+33.05,Kabupaten Kebumen,33,Jawa,22746128B26305825050369,Kebumen
+33.06,Kabupaten Purworejo,33,Jawa,22746128B47019757463267,Purworejo
+33.07,Kabupaten Wonosobo,33,Jawa,22746128B92173297199140,Wonosobo
+33.08,Kabupaten Magelang,33,Jawa,22746128B50341569898666,Magelang
+33.09,Kabupaten Boyolali,33,Jawa,22746128B51975137382727,Boyolali
+33.10,Kabupaten Klaten,33,Jawa,22746128B24447956326165,Klaten
+33.11,Kabupaten Sukoharjo,33,Jawa,22746128B41417259813102,Sukoharjo
+33.12,Kabupaten Wonogiri,33,Jawa,22746128B32217084331074,Wonogiri
+33.13,Kabupaten Karanganyar,33,Jawa,22746128B38192287274107,Karanganyar
+33.14,Kabupaten Sragen,33,Jawa,22746128B28263166501815,Sragen
+33.15,Kabupaten Grobogan,33,Jawa,22746128B71964042918672,Grobogan
+33.16,Kabupaten Blora,33,Jawa,22746128B85780086903212,Blora
+33.17,Kabupaten Rembang,33,Jawa,22746128B94981829239468,Rembang
+33.18,Kabupaten Pati,33,Jawa,22746128B37789509782125,Pati
+33.19,Kabupaten Kudus,33,Jawa,22746128B61967707401144,Kudus
+33.20,Kabupaten Jepara,33,Jawa,22746128B68650893607060,Jepara
+33.21,Kabupaten Demak,33,Jawa,22746128B71519500232359,Demak
+33.22,Kabupaten Semarang,33,Jawa,22746128B46914217687538,Semarang
+33.23,Kabupaten Temanggung,33,Jawa,22746128B37534287210764,Temanggung
+33.24,Kabupaten Kendal,33,Jawa,22746128B21241240008354,Kendal
+33.25,Kabupaten Batang,33,Jawa,22746128B4894534477686,Batang
+33.26,Kabupaten Pekalongan,33,Jawa,22746128B43405552393366,Pekalongan
+33.27,Kabupaten Pemalang,33,Jawa,22746128B43122306499336,Pemalang
+33.28,Kabupaten Tegal,33,Jawa,22746128B39713682939315,Tegal
+33.29,Kabupaten Brebes,33,Jawa,22746128B82312103386068,Brebes
+33.71,Kota Magelang,33,Jawa,22746128B66141272433758,Kota Magelang
+33.72,Kota Surakarta,33,Jawa,22746128B33460906687482,Kota Surakarta
+33.73,Kota Salatiga,33,Jawa,22746128B99456803569608,Kota Salatiga
+33.74,Kota Semarang,33,Jawa,22746128B5783483209745,Kota Semarang
+33.75,Kota Pekalongan,33,Jawa,22746128B98453198956040,Kota Pekalongan
+33.76,Kota Tegal,33,Jawa,22746128B85080883644541,Kota Tegal
+34.01,Kabupaten Kulon Progo,34,Jawa,22746128B43033686501526,Kulon Progo
+34.02,Kabupaten Bantul,34,Jawa,22746128B15956982783625,Bantul
+34.03,Kabupaten Gunungkidul,34,Jawa,22746128B54859500646728,Gunung Kidul
+34.04,Kabupaten Sleman,34,Jawa,22746128B68764842139539,Sleman
+34.71,Kota Yogyakarta,34,Jawa,22746128B9761158776103,Kota Yogyakarta
+35.01,Kabupaten Pacitan,35,Jawa,22746128B46377021687256,Pacitan
+35.02,Kabupaten Ponorogo,35,Jawa,22746128B39928875112308,Ponorogo
+35.03,Kabupaten Trenggalek,35,Jawa,22746128B86316028646138,Trenggalek
+35.04,Kabupaten Tulungagung,35,Jawa,22746128B2754392863745,Tulungagung
+35.05,Kabupaten Blitar,35,Jawa,22746128B45235083091424,Blitar
+35.06,Kabupaten Kediri,35,Jawa,22746128B82286187836997,Kediri
+35.07,Kabupaten Malang,35,Jawa,22746128B8866265958554,Malang
+35.08,Kabupaten Lumajang,35,Jawa,22746128B76070527787319,Lumajang
+35.09,Kabupaten Jember,35,Jawa,22746128B56085237319005,Jember
+35.10,Kabupaten Banyuwangi,35,Jawa,22746128B51270543903443,Banyuwangi
+35.11,Kabupaten Bondowoso,35,Jawa,22746128B61555758059649,Bondowoso
+35.12,Kabupaten Situbondo,35,Jawa,22746128B65817775308435,Situbondo
+35.13,Kabupaten Probolinggo,35,Jawa,22746128B57336658570108,Probolinggo
+35.14,Kabupaten Pasuruan,35,Jawa,22746128B81373906315979,Pasuruan
+35.15,Kabupaten Sidoarjo,35,Jawa,22746128B7257810863239,Sidoarjo
+35.16,Kabupaten Mojokerto,35,Jawa,22746128B795310620233,Mojokerto
+35.17,Kabupaten Jombang,35,Jawa,22746128B39847330151566,Jombang
+35.18,Kabupaten Nganjuk,35,Jawa,22746128B46559606025688,Nganjuk
+35.19,Kabupaten Madiun,35,Jawa,22746128B56340035124164,Madiun
+35.20,Kabupaten Magetan,35,Jawa,22746128B43524249433579,Magetan
+35.21,Kabupaten Ngawi,35,Jawa,22746128B17210029520680,Ngawi
+35.22,Kabupaten Bojonegoro,35,Jawa,22746128B62232019301027,Bojonegoro
+35.23,Kabupaten Tuban,35,Jawa,22746128B21203406788524,Tuban
+35.24,Kabupaten Lamongan,35,Jawa,22746128B62762388436916,Lamongan
+35.25,Kabupaten Gresik,35,Jawa,22746128B46933486274006,Gresik
+35.26,Kabupaten Bangkalan,35,Jawa,22746128B23347682239441,Bangkalan
+35.27,Kabupaten Sampang,35,Jawa,22746128B2542813239591,Sampang
+35.28,Kabupaten Pamekasan,35,Jawa,22746128B37926964335633,Pamekasan
+35.29,Kabupaten Sumenep,35,Jawa,22746128B46307112426649,Sumenep
+35.71,Kota Kediri,35,Jawa,22746128B79918158306090,Kota Kediri
+35.72,Kota Blitar,35,Jawa,22746128B15123001204790,Kota Blitar
+35.73,Kota Malang,35,Jawa,22746128B9724218643478,Kota Malang
+35.74,Kota Probolinggo,35,Jawa,22746128B48742890195125,Kota Probolinggo
+35.75,Kota Pasuruan,35,Jawa,22746128B86769429493629,Kota Pasuruan
+35.76,Kota Mojokerto,35,Jawa,22746128B53956788697299,Kota Mojokerto
+35.77,Kota Madiun,35,Jawa,22746128B30166819315055,Kota Madiun
+35.78,Kota Surabaya,35,Jawa,22746128B68603538827891,Kota Surabaya
+35.79,Kota Batu,35,Jawa,22746128B69457994360094,Kota Batu
+36.01,Kabupaten Pandeglang,36,Jawa,22746128B79755996911998,Pandeglang
+36.02,Kabupaten Lebak,36,Jawa,22746128B73767534141998,Lebak
+36.03,Kabupaten Tangerang,36,Jawa,22746128B62876177397182,Tangerang
+36.04,Kabupaten Serang,36,Jawa,22746128B3242616561013,Serang
+36.71,Kota Tangerang,36,Jawa,22746128B7613374511026,Kota Tangerang
+36.72,Kota Cilegon,36,Jawa,22746128B25933583546422,Kota Cilegon
+36.73,Kota Serang,36,Jawa,22746128B38845978082923,Kota Serang
+36.74,Kota Tangerang Selatan,36,Jawa,22746128B62533997811788,Kota Tangerang Selatan
+51.01,Kabupaten Jembrana,51,Bali-Nusa Tenggara,22746128B85592790675198,Jembrana
+51.02,Kabupaten Tabanan,51,Bali-Nusa Tenggara,22746128B4646422714630,Tabanan
+51.03,Kabupaten Badung,51,Bali-Nusa Tenggara,22746128B76986430159502,Badung
+51.04,Kabupaten Gianyar,51,Bali-Nusa Tenggara,22746128B44616450347238,Gianyar
+51.05,Kabupaten Klungkung,51,Bali-Nusa Tenggara,22746128B73073409478343,Klungkung
+51.06,Kabupaten Bangli,51,Bali-Nusa Tenggara,22746128B25936754669599,Bangli
+51.07,Kabupaten Karangasem,51,Bali-Nusa Tenggara,22746128B60715781377305,Karang Asem
+51.08,Kabupaten Buleleng,51,Bali-Nusa Tenggara,22746128B19337828575841,Buleleng
+51.71,Kota Denpasar,51,Bali-Nusa Tenggara,22746128B89164850776530,Kota Denpasar
+52.01,Kabupaten Lombok Barat,52,Bali-Nusa Tenggara,22746128B38668827904245,Lombok Barat
+52.02,Kabupaten Lombok Tengah,52,Bali-Nusa Tenggara,22746128B98880758851169,Lombok Tengah
+52.03,Kabupaten Lombok Timur,52,Bali-Nusa Tenggara,22746128B55307338459902,Lombok Timur
+52.04,Kabupaten Sumbawa,52,Bali-Nusa Tenggara,22746128B848155691224,Sumbawa
+52.05,Kabupaten Dompu,52,Bali-Nusa Tenggara,22746128B31420255543838,Dompu
+52.06,Kabupaten Bima,52,Bali-Nusa Tenggara,22746128B14082340634491,Bima
+52.07,Kabupaten Sumbawa Barat,52,Bali-Nusa Tenggara,22746128B87271379033569,Sumbawa Barat
+52.08,Kabupaten Lombok Utara,52,Bali-Nusa Tenggara,22746128B90862663975631,Lombok Utara
+52.71,Kota Mataram,52,Bali-Nusa Tenggara,22746128B34810169298981,Kota Mataram
+52.72,Kota Bima,52,Bali-Nusa Tenggara,22746128B33789977192923,Kota Bima
+53.01,Kabupaten Kupang,53,Bali-Nusa Tenggara,22746128B27765258797580,Kupang
+53.02,Kabupaten Timor Tengah Selatan,53,Bali-Nusa Tenggara,22746128B39495189442435,Timor Tengah Selatan
+53.03,Kabupaten Timor Tengah Utara,53,Bali-Nusa Tenggara,22746128B66987763142599,Timor Tengah Utara
+53.04,Kabupaten Belu,53,Bali-Nusa Tenggara,22746128B36840991830224,Belu
+53.05,Kabupaten Alor,53,Bali-Nusa Tenggara,22746128B1117135414899,Alor
+53.06,Kabupaten Flores Timur,53,Bali-Nusa Tenggara,22746128B68993103553012,Flores Timur
+53.07,Kabupaten Sikka,53,Bali-Nusa Tenggara,22746128B25889265457696,Sikka
+53.08,Kabupaten Ende,53,Bali-Nusa Tenggara,22746128B46201528673681,Ende
+53.09,Kabupaten Ngada,53,Bali-Nusa Tenggara,22746128B33181363193361,Ngada
+53.10,Kabupaten Manggarai,53,Bali-Nusa Tenggara,22746128B41361424069199,Manggarai
+53.11,Kabupaten Sumba Timur,53,Bali-Nusa Tenggara,22746128B15873256673931,Sumba Timur
+53.12,Kabupaten Sumba Barat,53,Bali-Nusa Tenggara,22746128B3578697728098,Sumba Barat
+53.13,Kabupaten Lembata,53,Bali-Nusa Tenggara,22746128B62947944336237,Lembata
+53.14,Kabupaten Rote Ndao,53,Bali-Nusa Tenggara,22746128B61006797400672,Rote Ndao
+53.15,Kabupaten Manggarai Barat,53,Bali-Nusa Tenggara,22746128B27819456459641,Manggarai Barat
+53.16,Kabupaten Nagekeo,53,Bali-Nusa Tenggara,22746128B97494513966687,Nagekeo
+53.17,Kabupaten Sumba Tengah,53,Bali-Nusa Tenggara,22746128B11743482298506,Sumba Tengah
+53.18,Kabupaten Sumba Barat Daya,53,Bali-Nusa Tenggara,22746128B80160169684098,Sumba Barat Daya
+53.19,Kabupaten Manggarai Timur,53,Bali-Nusa Tenggara,22746128B57997288446056,Manggarai Timur
+53.20,Kabupaten Sabu Raijua,53,Bali-Nusa Tenggara,22746128B67076907647447,Sabu Raijua
+53.21,Kabupaten Malaka,53,Bali-Nusa Tenggara,22746128B56140662064287,Malaka
+53.71,Kota Kupang,53,Bali-Nusa Tenggara,22746128B56606429525327,Kota Kupang
+61.01,Kabupaten Sambas,61,Kalimantan,22746128B87993072617697,Sambas
+61.02,Kabupaten Mempawah,61,Kalimantan,22746128B13218426778114,Mempawah
+61.03,Kabupaten Sanggau,61,Kalimantan,22746128B74989070523542,Sanggau
+61.04,Kabupaten Ketapang,61,Kalimantan,22746128B56277764926455,Ketapang
+61.05,Kabupaten Sintang,61,Kalimantan,22746128B74245273608062,Sintang
+61.06,Kabupaten Kapuas Hulu,61,Kalimantan,22746128B82886709098386,Kapuas Hulu
+61.07,Kabupaten Bengkayang,61,Kalimantan,22746128B96004883426087,Bengkayang
+61.08,Kabupaten Landak,61,Kalimantan,22746128B55433427549228,Landak
+61.09,Kabupaten Sekadau,61,Kalimantan,22746128B16160803458764,Sekadau
+61.10,Kabupaten Melawi,61,Kalimantan,22746128B3341090541732,Melawi
+61.11,Kabupaten Kayong Utara,61,Kalimantan,22746128B56151469580770,Kayong Utara
+61.12,Kabupaten Kubu Raya,61,Kalimantan,22746128B69090577702614,Kubu Raya
+61.71,Kota Pontianak,61,Kalimantan,22746128B68403360613456,Kota Pontianak
+61.72,Kota Singkawang,61,Kalimantan,22746128B18670307275317,Kota Singkawang
+62.01,Kabupaten Kotawaringin Barat,62,Kalimantan,22746128B93777795819955,Kotawaringin Barat
+62.02,Kabupaten Kotawaringin Timur,62,Kalimantan,22746128B94284518008212,Kotawaringin Timur
+62.03,Kabupaten Kapuas,62,Kalimantan,22746128B40136746216216,Kapuas
+62.04,Kabupaten Barito Selatan,62,Kalimantan,22746128B74191069780867,Barito Selatan
+62.05,Kabupaten Barito Utara,62,Kalimantan,22746128B89680104320053,Barito Utara
+62.06,Kabupaten Katingan,62,Kalimantan,22746128B40819362853427,Katingan
+62.07,Kabupaten Seruyan,62,Kalimantan,22746128B10156150641021,Seruyan
+62.08,Kabupaten Sukamara,62,Kalimantan,22746128B44365111458704,Sukamara
+62.09,Kabupaten Lamandau,62,Kalimantan,22746128B62127435888540,Lamandau
+62.10,Kabupaten Gunung Mas,62,Kalimantan,22746128B12491014044373,Gunung Mas
+62.11,Kabupaten Pulang Pisau,62,Kalimantan,22746128B75083695068268,Pulang Pisau
+62.12,Kabupaten Murung Raya,62,Kalimantan,22746128B54866510421393,Murung Raya
+62.13,Kabupaten Barito Timur,62,Kalimantan,22746128B29529230943245,Barito Timur
+62.71,Kota Palangkaraya,62,Kalimantan,22746128B5087893857208,Kota Palangka Raya
+63.01,Kabupaten Tanah Laut,63,Kalimantan,22746128B54914598899185,Tanah Laut
+63.02,Kabupaten Kotabaru,63,Kalimantan,22746128B85816588264471,Kota Baru
+63.03,Kabupaten Banjar,63,Kalimantan,22746128B79736905882971,Banjar
+63.04,Kabupaten Barito Kuala,63,Kalimantan,22746128B88870484763637,Barito Kuala
+63.05,Kabupaten Tapin,63,Kalimantan,22746128B54842505361870,Tapin
+63.06,Kabupaten Hulu Sungai Selatan,63,Kalimantan,22746128B37889128386884,Hulu Sungai Selatan
+63.07,Kabupaten Hulu Sungai Tengah,63,Kalimantan,22746128B20472072190374,Hulu Sungai Tengah
+63.08,Kabupaten Hulu Sungai Utara,63,Kalimantan,22746128B21492383155838,Hulu Sungai Utara
+63.09,Kabupaten Tabalong,63,Kalimantan,22746128B29828162207979,Tabalong
+63.10,Kabupaten Tanah Bumbu,63,Kalimantan,22746128B5843223707622,Tanah Bumbu
+63.11,Kabupaten Balangan,63,Kalimantan,22746128B67876608948387,Balangan
+63.71,Kota Banjarmasin,63,Kalimantan,22746128B37126944555810,Kota Banjarmasin
+63.72,Kota Banjarbaru,63,Kalimantan,22746128B6711072078761,Kota Banjar Baru
+64.01,Kabupaten Paser,64,Kalimantan,22746128B17746000623405,Paser
+64.02,Kabupaten Kutai Kartanegara,64,Kalimantan,22746128B55621143702768,Kutai Kartanegara
+64.03,Kabupaten Berau,64,Kalimantan,22746128B34069275840087,Berau
+64.07,Kabupaten Kutai Barat,64,Kalimantan,22746128B93368126922918,Kutai Barat
+64.08,Kabupaten Kutai Timur,64,Kalimantan,22746128B75924443266043,Kutai Timur
+64.09,Kabupaten Penajam Paser Utara,64,Kalimantan,22746128B96540112180119,Penajam Paser Utara
+64.11,Kabupaten Mahakam Ulu,64,Kalimantan,22746128B30313932055345,Mahakam Hulu
+64.71,Kota Balikpapan,64,Kalimantan,22746128B66626446070966,Kota Balikpapan
+64.72,Kota Samarinda,64,Kalimantan,22746128B87893249930832,Kota Samarinda
+64.74,Kota Bontang,64,Kalimantan,22746128B2679722836886,Kota Bontang
+65.01,Kabupaten Bulungan,65,Kalimantan,22746128B10941975158621,Bulungan
+65.02,Kabupaten Malinau,65,Kalimantan,22746128B54632748429230,Malinau
+65.03,Kabupaten Nunukan,65,Kalimantan,22746128B24707766174966,Nunukan
+65.04,Kabupaten Tana Tidung,65,Kalimantan,22746128B22343651246279,Tana Tidung
+65.71,Kota Tarakan,65,Kalimantan,22746128B97983454808676,Kota Tarakan
+71.01,Kabupaten Bolaang Mongondow,71,Sulawesi,22746128B99982169683342,Bolaang Mongondow
+71.02,Kabupaten Minahasa,71,Sulawesi,22746128B63895215577583,Minahasa
+71.03,Kabupaten Kepulauan Sangihe,71,Sulawesi,22746128B28296608330436,Kepulauan Sangihe
+71.04,Kabupaten Kepulauan Talaud,71,Sulawesi,22746128B45484540858108,Kepulauan Talaud
+71.05,Kabupaten Minahasa Selatan,71,Sulawesi,22746128B98133955192071,Minahasa Selatan
+71.06,Kabupaten Minahasa Utara,71,Sulawesi,22746128B90516172699691,Minahasa Utara
+71.07,Kabupaten Minahasa Tenggara,71,Sulawesi,22746128B38105670760260,Minahasa Tenggara
+71.08,Kabupaten Bolaang Mongondow Utara,71,Sulawesi,22746128B96389329417801,Bolaang Mongondow Utara
+71.09,Kabupaten Kep. Siau Tagulandang Biaro,71,Sulawesi,22746128B24839603722983,Siau Tagulandang Biaro
+71.10,Kabupaten Bolaang Mongondow Timur,71,Sulawesi,22746128B26195600949416,Bolaang Mongondow Timur
+71.11,Kabupaten Bolaang Mongondow Selatan,71,Sulawesi,22746128B14720240696101,Bolaang Mongondow Selatan
+71.71,Kota Manado,71,Sulawesi,22746128B83673204362612,Kota Manado
+71.72,Kota Bitung,71,Sulawesi,22746128B20507278995893,Kota Bitung
+71.73,Kota Tomohon,71,Sulawesi,22746128B12552284418793,Kota Tomohon
+71.74,Kota Kotamobagu,71,Sulawesi,22746128B93986330379000,Kota Kotamobagu
+72.01,Kabupaten Banggai,72,Sulawesi,22746128B48169474795911,Banggai
+72.02,Kabupaten Poso,72,Sulawesi,22746128B71918225941207,Poso
+72.03,Kabupaten Donggala,72,Sulawesi,22746128B11403753934380,Donggala
+72.04,Kabupaten Toli-Toli,72,Sulawesi,22746128B86630799177927,Toli-Toli
+72.05,Kabupaten Buol,72,Sulawesi,22746128B60636029206407,Buol
+72.06,Kabupaten Morowali,72,Sulawesi,22746128B26432903559283,Morowali
+72.07,Kabupaten Banggai Kepulauan,72,Sulawesi,22746128B2571336805106,Banggai Kepulauan
+72.08,Kabupaten Parigi Moutong,72,Sulawesi,22746128B5854376167403,Parigi Moutong
+72.09,Kabupaten Tojo Una Una,72,Sulawesi,22746128B20933115656615,Tojo Una-Una
+72.10,Kabupaten Sigi,72,Sulawesi,22746128B27078250924142,Sigi
+72.11,Kabupaten Banggai Laut,72,Sulawesi,22746128B78411617556279,Banggai Laut
+72.12,Kabupaten Morowali Utara,72,Sulawesi,22746128B96188894812390,Morowali Utara
+72.71,Kota Palu,72,Sulawesi,22746128B23229204425516,Kota Palu
+73.01,Kabupaten Kepulauan Selayar,73,Sulawesi,22746128B1615833901652,Kepulauan Selayar
+73.02,Kabupaten Bulukumba,73,Sulawesi,22746128B72639885395673,Bulukumba
+73.03,Kabupaten Bantaeng,73,Sulawesi,22746128B71175962379658,Bantaeng
+73.04,Kabupaten Jeneponto,73,Sulawesi,22746128B64050318598962,Jeneponto
+73.05,Kabupaten Takalar,73,Sulawesi,22746128B33549586615312,Takalar
+73.06,Kabupaten Gowa,73,Sulawesi,22746128B57887954309635,Gowa
+73.07,Kabupaten Sinjai,73,Sulawesi,22746128B62270956264702,Sinjai
+73.08,Kabupaten Bone,73,Sulawesi,22746128B25468135680533,Bone
+73.09,Kabupaten Maros,73,Sulawesi,22746128B73491405172020,Maros
+73.10,Kabupaten Pangkajene dan Kepulauan,73,Sulawesi,22746128B84288456023840,Pangkajene Dan Kepulauan
+73.11,Kabupaten Barru,73,Sulawesi,22746128B81694843903641,Barru
+73.12,Kabupaten Soppeng,73,Sulawesi,22746128B93867843889604,Soppeng
+73.13,Kabupaten Wajo,73,Sulawesi,22746128B4429389080756,Wajo
+73.14,Kabupaten Sidenreng Rappang,73,Sulawesi,22746128B89870320898123,Sidenreng Rappang
+73.15,Kabupaten Pinrang,73,Sulawesi,22746128B71783882222616,Pinrang
+73.16,Kabupaten Enrekang,73,Sulawesi,22746128B73854324401708,Enrekang
+73.17,Kabupaten Luwu,73,Sulawesi,22746128B94521952332625,Luwu
+73.18,Kabupaten Tana Toraja,73,Sulawesi,22746128B55477646801661,Tana Toraja
+73.22,Kabupaten Luwu Utara,73,Sulawesi,22746128B26232805086319,Luwu Utara
+73.24,Kabupaten Luwu Timur,73,Sulawesi,22746128B1110744719374,Luwu Timur
+73.26,Kabupaten Toraja Utara,73,Sulawesi,22746128B99951949618583,Toraja Utara
+73.71,Kota Makassar,73,Sulawesi,22746128B73854317646589,Kota Makassar
+73.72,Kota Parepare,73,Sulawesi,22746128B37987509465042,Kota Parepare
+73.73,Kota Palopo,73,Sulawesi,22746128B54354608226928,Kota Palopo
+74.01,Kabupaten Kolaka,74,Sulawesi,22746128B69202393010200,Kolaka
+74.02,Kabupaten Konawe,74,Sulawesi,22746128B78249855862414,Konawe
+74.03,Kabupaten Muna,74,Sulawesi,22746128B70372019871554,Muna
+74.04,Kabupaten Buton,74,Sulawesi,22746128B86741169633217,Buton
+74.05,Kabupaten Konawe Selatan,74,Sulawesi,22746128B90195550492320,Konawe Selatan
+74.06,Kabupaten Bombana,74,Sulawesi,22746128B28760414544557,Bombana
+74.07,Kabupaten Wakatobi,74,Sulawesi,22746128B42553963392557,Wakatobi
+74.08,Kabupaten Kolaka Utara,74,Sulawesi,22746128B11198700179718,Kolaka Utara
+74.09,Kabupaten Konawe Utara,74,Sulawesi,22746128B68991025063444,Konawe Utara
+74.10,Kabupaten Buton Utara,74,Sulawesi,22746128B51044624823813,Buton Utara
+74.11,Kabupaten Kolaka Timur,74,Sulawesi,22746128B88028223529334,Kolaka Timur
+74.12,Kabupaten Konawe Kepulauan,74,Sulawesi,22746128B22870517920414,Konawe Kepulauan
+74.13,Kabupaten Muna Barat,74,Sulawesi,22746128B23924471266348,Muna Barat
+74.14,Kabupaten Buton Tengah,74,Sulawesi,22746128B6718763508294,Buton Tengah
+74.15,Kabupaten Buton Selatan,74,Sulawesi,22746128B94245100908076,Buton Selatan
+74.71,Kota Kendari,74,Sulawesi,22746128B80961359079738,Kota Kendari
+74.72,Kota Bau Bau,74,Sulawesi,22746128B66779214231616,Kota Baubau
+75.01,Kabupaten Gorontalo,75,Sulawesi,22746128B1660874628525,Gorontalo
+75.02,Kabupaten Boalemo,75,Sulawesi,22746128B1718153682633,Boalemo
+75.03,Kabupaten Bone Bolango,75,Sulawesi,22746128B41707288718561,Bone Bolango
+75.04,Kabupaten Pohuwato,75,Sulawesi,22746128B36723886609479,Pohuwato
+75.05,Kabupaten Gorontalo Utara,75,Sulawesi,22746128B78667545948550,Gorontalo Utara
+75.71,Kota Gorontalo,75,Sulawesi,22746128B66202348563483,Kota Gorontalo
+76.01,Kabupaten Pasangkayu,76,Sulawesi,22746128B5634485200629,Mamuju Utara
+76.02,Kabupaten Mamuju,76,Sulawesi,22746128B65468173429736,Mamuju
+76.03,Kabupaten Mamasa,76,Sulawesi,22746128B65559589019405,Mamasa
+76.04,Kabupaten Polewali Mandar,76,Sulawesi,22746128B50766380968306,Polewali Mandar
+76.05,Kabupaten Majene,76,Sulawesi,22746128B56869239776422,Majene
+76.06,Kabupaten Mamuju Tengah,76,Sulawesi,22746128B49136567123703,Mamuju Tengah
+81.01,Kabupaten Maluku Tengah,81,Maluku-Papua,22746128B41463091507887,Maluku Tengah
+81.02,Kabupaten Maluku Tenggara,81,Maluku-Papua,22746128B6545713511337,Maluku Tenggara
+81.03,Kabupaten Kepulauan Tanimbar,81,Maluku-Papua,22746128B78864950196660,Maluku Tenggara Barat
+81.04,Kabupaten Buru,81,Maluku-Papua,22746128B29167244459072,Buru
+81.05,Kabupaten Seram Bagian Timur,81,Maluku-Papua,22746128B38603798591380,Seram Bagian Timur
+81.06,Kabupaten Seram Bagian Barat,81,Maluku-Papua,22746128B92585048181027,Seram Bagian Barat
+81.07,Kabupaten Kepulauan Aru,81,Maluku-Papua,22746128B17511076551422,Kepulauan Aru
+81.08,Kabupaten Maluku Barat Daya,81,Maluku-Papua,22746128B88480653802061,Maluku Barat Daya
+81.09,Kabupaten Buru Selatan,81,Maluku-Papua,22746128B90083339512512,Buru Selatan
+81.71,Kota Ambon,81,Maluku-Papua,22746128B58388026658287,Kota Ambon
+81.72,Kota Tual,81,Maluku-Papua,22746128B79752231805890,Kota Tual
+82.01,Kabupaten Halmahera Barat,82,Maluku-Papua,22746128B52341022582766,Halmahera Barat
+82.02,Kabupaten Halmahera Tengah,82,Maluku-Papua,22746128B46636453933041,Halmahera Tengah
+82.03,Kabupaten Halmahera Utara,82,Maluku-Papua,22746128B41252486574655,Halmahera Utara
+82.04,Kabupaten Halmahera Selatan,82,Maluku-Papua,22746128B2838702785556,Halmahera Selatan
+82.05,Kabupaten Kepulauan Sula,82,Maluku-Papua,22746128B81791072961966,Kepulauan Sula
+82.06,Kabupaten Halmahera Timur,82,Maluku-Papua,22746128B70343351071090,Halmahera Timur
+82.07,Kabupaten Pulau Morotai,82,Maluku-Papua,22746128B67952855762127,Pulau Morotai
+82.08,Kabupaten Pulau Taliabu,82,Maluku-Papua,22746128B98781354669228,Pulau Taliabu
+82.71,Kota Ternate,82,Maluku-Papua,22746128B36781349389855,Kota Ternate
+82.72,Kota Tidore Kepulauan,82,Maluku-Papua,22746128B24002479708791,Kota Tidore Kepulauan
+91.03,Kabupaten Jayapura,91,Maluku-Papua,22746128B71103770185906,Jayapura
+91.05,Kabupaten Kepulauan Yapen,91,Maluku-Papua,22746128B96094928872069,Kepulauan Yapen
+91.06,Kabupaten Biak Numfor,91,Maluku-Papua,22746128B19254678251292,Biak Numfor
+91.10,Kabupaten Sarmi,91,Maluku-Papua,22746128B27261093121909,Sarmi
+91.11,Kabupaten Keerom,91,Maluku-Papua,22746128B17774751253690,Keerom
+91.15,Kabupaten Waropen,91,Maluku-Papua,22746128B12986554349068,Waropen
+91.19,Kabupaten Supiori,91,Maluku-Papua,22746128B73598541988454,Supiori
+91.20,Kabupaten Mamberamo Raya,91,Maluku-Papua,22746128B39960960221771,Mamberamo Raya
+91.71,Kota Jayapura,91,Maluku-Papua,22746128B85346986276333,Kota Jayapura
+92.02,Kabupaten Manokwari,92,Maluku-Papua,22746128B58641314112332,Manokwari
+92.03,Kabupaten Fak Fak,92,Maluku-Papua,22746128B79106566109504,Fakfak
+92.06,Kabupaten Teluk Bintuni,92,Maluku-Papua,22746128B11480476919105,Teluk Bintuni
+92.07,Kabupaten Teluk Wondama,92,Maluku-Papua,22746128B47515282892276,Teluk Wondama
+92.08,Kabupaten Kaimana,92,Maluku-Papua,22746128B93097528927367,Kaimana
+92.11,Kabupaten Manokwari Selatan,92,Maluku-Papua,22746128B90822416479405,Manokwari Selatan
+92.12,Kabupaten Pegunungan Arfak,92,Maluku-Papua,22746128B30560862468368,Pegunungan Arfak
+93.01,Kabupaten Merauke,93,Maluku-Papua,22746128B65756496772256,Merauke
+93.02,Kabupaten Boven Digoel,93,Maluku-Papua,22746128B21273779065212,Boven Digoel
+93.03,Kabupaten Mappi,93,Maluku-Papua,22746128B63262525003276,Mappi
+93.04,Kabupaten Asmat,93,Maluku-Papua,22746128B62198228854475,Asmat
+94.01,Kabupaten Nabire,94,Maluku-Papua,22746128B29146649309875,Nabire
+94.02,Kabupaten Puncak Jaya,94,Maluku-Papua,22746128B50358350022934,Puncak Jaya
+94.03,Kabupaten Paniai,94,Maluku-Papua,22746128B72382312298600,Paniai
+94.04,Kabupaten Mimika,94,Maluku-Papua,22746128B99426029309213,Mimika
+94.05,Kabupaten Puncak,94,Maluku-Papua,22746128B1222572676249,Puncak
+94.06,Kabupaten Dogiyai,94,Maluku-Papua,22746128B76462588476684,Dogiyai
+94.07,Kabupaten Intan Jaya,94,Maluku-Papua,22746128B83440404091664,Intan Jaya
+94.08,Kabupaten Deiyai,94,Maluku-Papua,22746128B51921656212420,Deiyai
+95.01,Kabupaten Jayawijaya,95,Maluku-Papua,22746128B40741333574981,Jayawijaya
+95.02,Kabupaten Pegunungan Bintang,95,Maluku-Papua,22746128B40289792856685,Pegunungan Bintang
+95.03,Kabupaten Yahukimo,95,Maluku-Papua,22746128B87177062694316,Yahukimo
+95.04,Kabupaten Tolikara,95,Maluku-Papua,22746128B10432975654062,Tolikara
+95.05,Kabupaten Mamberamo Tengah,95,Maluku-Papua,22746128B2349164731379,Mamberamo Tengah
+95.06,Kabupaten Yalimo,95,Maluku-Papua,22746128B10188501962211,Yalimo
+95.07,Kabupaten Lanny Jaya,95,Maluku-Papua,22746128B21145180666794,Lanny Jaya
+95.08,Kabupaten Nduga,95,Maluku-Papua,22746128B7624163664321,Nduga
+96.01,Kabupaten Sorong,96,Maluku-Papua,22746128B25112391877259,Sorong
+96.02,Kabupaten Sorong Selatan,96,Maluku-Papua,22746128B99267537228675,Sorong Selatan
+96.03,Kabupaten Raja Ampat,96,Maluku-Papua,22746128B90221566890304,Raja Ampat
+96.04,Kabupaten Tambrauw,96,Maluku-Papua,22746128B68810971865676,Tambrauw
+96.05,Kabupaten Maybrat,96,Maluku-Papua,22746128B44891092584435,Maybrat
+96.71,Kota Sorong,96,Maluku-Papua,22746128B11366688050704,Kota Sorong

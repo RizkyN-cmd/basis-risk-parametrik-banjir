@@ -39,12 +39,15 @@ python -m venv .venv
 .venv\Scripts\python -m pip freeze > requirements-lock.txt   # setelah instalasi pertama berhasil
 .venv\Scripts\python src/data/unduh_publik.py batas kode     # data terbuka; kelompok: batas, kode, desinventar, juklak, cpc
 .venv\Scripts\python src/data/unduh_imerg.py late 2020-01-01 2020-01-03   # uji 3 hari dulu, periksa, baru semua tahun
+.venv\Scripts\python src/data/pisah_dibi.py               # DIBI -> interim dev + uji terkunci (A8)
+.venv\Scripts\python src/data/wilayah.py                   # tabel kab/kota, poligon, kelompok pulau
+.venv\Scripts\python src/features/hujan_kabkota.py late    # hujan harian per kab/kota (juga: final)
 .venv\Scripts\python -m pytest tests                          # satu tes: pytest tests/test_x.py::nama_tes
 ```
 
 ## Struktur kode
 
-- `src/data/` unduh dan bersihkan; `src/features/`, `src/models/`, `src/evaluation/`, `src/pricing/` sesuai fase (masih kosong). Skrip menemukan akar repo lewat `Path(__file__).resolve().parents[2]`.
+- `src/data/` unduh dan bersihkan. `muat.py` memegang tahun dev/uji dan penjaga data uji: muat DIBI lewat `muat_dibi_dev()`/`muat_dibi_uji()`, jangan baca `data/interim/dibi_uji_TERKUNCI.parquet` langsung. `src/features/` (hujan per kab/kota), `src/models/`, `src/evaluation/`, `src/pricing/` sesuai fase. Skrip menemukan akar repo lewat `Path(__file__).resolve().parents[2]`.
 - `notebooks/` diberi nomor per fase (`01_data_audit`, … `09_sensitivity_ablation`); hasil ke `outputs/{tables,figures,models}/`; naskah di `paper/`.
 - Kalibrasi pemicu: per wilayah, ambang dipilih agar expected payout per tahun sama dengan anggaran, dari data pengembangan saja (RENCANA Lampiran B, dikoreksi oleh butir A1–A8). Tahun uji akhir tidak pernah masuk CV; LOYO/rolling dan spatial CV hanya di data pengembangan.
 
