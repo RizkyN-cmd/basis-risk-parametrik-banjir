@@ -38,11 +38,31 @@ MIN_AUC = 0.65
 MAKS_RASIO_NOL = 2.0     # % semua-dampak-0 per tahun <= 2x median (pengganti, 29 Nov 2026)
 MAKS_TAHUN_GAGAL = 2
 D_EPISODE = 7          # hari (A3)
-MIN_RUMAH_RUSAK = 5    # ringan + sedang + berat (definisi sementara audit)
+# Definisi dampak = ambang batas kejadian bencana Juklak BNPB 2023 butir a–c (deviasi 29 Nov 2026);
+# butir d–f (lahan, permintaan bantuan, status darurat) tidak ada kolomnya di ekspor DIBI.
+MIN_MENINGGAL = 1
+MIN_ORANG = 50          # luka_sakit + menderita_mengungsi
+MIN_BANGUNAN = 5        # rumah rusak R+S+B + fasilitas publik rusak (terendam tidak dihitung)
+MIN_RUMAH_RUSAK_LAMA = 5  # definisi sementara pertama, hanya untuk pembanding di laporan
 SUBTIPE_UTAMA = ["Banjir", "Banjir Bandang", "Banjir dan Tanah Longsor", "Banjir Genangan"]
 # "Banjir Rob" (pasang laut) dikeluarkan di analisis utama audit; sensitivitas memasukkannya.
 
 RUSAK = ["rumah_rusak_ringan", "rumah_rusak_sedang", "rumah_rusak_berat"]
+FASILITAS = ["pendidikan_rusak", "rumah_ibadat_rusak", "fasyankes_rusak", "kantor_rusak"]
+
+
+def kriteria_bnpb(d: pd.DataFrame) -> pd.DataFrame:
+    """Tiga kolom boolean: butir a, b, c ambang batas kejadian bencana Juklak BNPB."""
+    f = d.fillna({c: 0 for c in RUSAK + FASILITAS + ["meninggal", "luka_sakit", "menderita_mengungsi"]})
+    return pd.DataFrame({
+        "a_meninggal": f["meninggal"] >= MIN_MENINGGAL,
+        "b_orang": (f["luka_sakit"] + f["menderita_mengungsi"]) >= MIN_ORANG,
+        "c_bangunan": f[RUSAK + FASILITAS].sum(axis=1) >= MIN_BANGUNAN,
+    }, index=d.index)
+
+
+def berdampak(d: pd.DataFrame) -> pd.Series:
+    return kriteria_bnpb(d).any(axis=1)
 KELUAR_MD = AKAR / "outputs" / "audit_fase1.md"
 KELUAR_FIG = AKAR / "outputs" / "figures" / "audit_fase1_kejadian_besar.png"
 KELUAR_KAB = INTERIM / "audit_fase1_per_kabkota.csv"
@@ -114,13 +134,16 @@ def main() -> None:
     tahun_gagal = [int(t) for t, v in nol_per_tahun.items() if v > batas_nol]
 
     # 3. Episode berdampak
-    def episodes(subtipe: list[str]) -> pd.DataFrame:
+    def episodes(subtipe: list[str], lama: bool = False) -> pd.DataFrame:
         b = dibi[dibi["nama_kejadian"].isin(subtipe)].copy()
         b["rumah_rusak"] = b[RUSAK].fillna(0).sum(axis=1)
-        return episode(b[b["rumah_rusak"] >= MIN_RUMAH_RUSAK])
+        pilih = b["rumah_rusak"] >= MIN_RUMAH_RUSAK_LAMA if lama else berdampak(b)
+        return episode(b[pilih])
 
     ep = episodes(SUBTIPE_UTAMA)
     ep_rob = episodes(SUBTIPE_UTAMA + ["Banjir Rob"])
+    ep_lama = episodes(SUBTIPE_UTAMA, lama=True)
+    krit = kriteria_bnpb(banjir)
     per_kab = (ep.groupby("kode_kab").size().rename("episode_dev")
                  .reindex(kab["kode"], fill_value=0).rename_axis("kode_kab").reset_index())
     per_kab["kelompok_pulau"] = per_kab["kode_kab"].map(pulau)
@@ -139,7 +162,7 @@ def main() -> None:
     x = x[x["tanggal"].dt.year.isin(list(TAHUN_DEV))]
     b = dibi[dibi["nama_kejadian"].isin(SUBTIPE_UTAMA)].copy()
     b["rumah_rusak"] = b[RUSAK].fillna(0).sum(axis=1)
-    hari_berdampak = b.loc[b["rumah_rusak"] >= MIN_RUMAH_RUSAK, ["kode_kab", "dt"]].rename(columns={"dt": "tanggal"})
+    hari_berdampak = b.loc[berdampak(b), ["kode_kab", "dt"]].rename(columns={"dt": "tanggal"})
     auc, n_pos, n_all = auc_hari(x, hari_berdampak)
     auc_mulai, n_pos_mulai, _ = auc_hari(x, ep.rename(columns={"mulai": "tanggal"}))
     x_mem = x[x["kode_kab"].isin(memenuhi["kode_kab"])]
@@ -188,7 +211,7 @@ def main() -> None:
     L.append("")
     L.append(f"Dibuat oleh `src/evaluation/audit_fase1.py` pada {date.today().isoformat()}. Data pengembangan {dev_txt} saja (2010–2013 dikeluarkan, deviasi 29 Nov 2026); berkas uji 2023–2025 tidak dibuka. Ambang dari `persiapan/03-gerbang-go-no-go.md` (disepakati 29 Nov 2026). Sumber kejadian: ekspor manual portal DIBI (jalur B, belum diverifikasi BNPB).")
     L.append("")
-    L.append("Definisi audit: kejadian berdampak = subtipe " + ", ".join(SUBTIPE_UTAMA) + f" dengan rumah rusak ringan + sedang + berat ≥ {MIN_RUMAH_RUSAK}; digabung per kab/kota menjadi episode bila jaraknya ≤ {D_EPISODE} hari. Banjir Rob dikeluarkan (sensitivitas di bawah).")
+    L.append("Definisi audit: kejadian berdampak = subtipe " + ", ".join(SUBTIPE_UTAMA) + f" yang memenuhi ambang batas kejadian bencana Juklak BNPB 2023 butir a–c: meninggal ≥ {MIN_MENINGGAL}, atau luka + menderita/mengungsi ≥ {MIN_ORANG} orang, atau rumah rusak (ringan + sedang + berat) + fasilitas publik rusak (pendidikan, ibadat, kesehatan, kantor) ≥ {MIN_BANGUNAN} unit (deviasi 29 Nov 2026; definisi pertama: rumah rusak ≥ {MIN_RUMAH_RUSAK_LAMA}); digabung per kab/kota menjadi episode bila jaraknya ≤ {D_EPISODE} hari. Banjir Rob dikeluarkan (sensitivitas di bawah).")
     L.append("")
     L.append("## Hasil gerbang")
     L.append("")
@@ -233,6 +256,10 @@ def main() -> None:
     kal = per_kab[per_kab["kode_kab"].str[0] == "6"]
     sul = per_kab[per_kab["kode_kab"].str[0] == "7"]
     L.append(f"Rincian blok gabungan (deviasi 29 Nov 2026): Kalimantan {len(kal)} kab/kota, {int(kal['memenuhi'].sum())} memenuhi, {int(kal['episode_dev'].sum())} episode; Sulawesi {len(sul)} kab/kota, {int(sul['memenuhi'].sum())} memenuhi, {int(sul['episode_dev'].sum())} episode.")
+    L.append("")
+    L.append(f"Kejadian banjir dev memenuhi butir a (meninggal): {100*krit['a_meninggal'].mean():.1f}%, b (orang): {100*krit['b_orang'].mean():.1f}%, c (bangunan): {100*krit['c_bangunan'].mean():.1f}%, minimal satu: {100*krit.any(axis=1).mean():.1f}%.")
+    L.append("")
+    L.append(f"Pembanding definisi pertama (rumah rusak ≥ {MIN_RUMAH_RUSAK_LAMA}): {len(ep_lama)} episode semua kab/kota, {int((ep_lama.groupby('kode_kab').size() >= MIN_EPISODE_PER_KAB).sum())} kab/kota memenuhi.")
     L.append("")
     L.append(f"Episode berdampak semua kab/kota: {len(ep)} (perkiraan uji dari semua kab/kota: {perkiraan_uji_semua:.0f}). Dengan Banjir Rob: {len(ep_rob)}.")
     L.append("")

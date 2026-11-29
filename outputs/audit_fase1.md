@@ -2,19 +2,19 @@
 
 Dibuat oleh `src/evaluation/audit_fase1.py` pada 2026-11-29. Data pengembangan 2014–2022 saja (2010–2013 dikeluarkan, deviasi 29 Nov 2026); berkas uji 2023–2025 tidak dibuka. Ambang dari `persiapan/03-gerbang-go-no-go.md` (disepakati 29 Nov 2026). Sumber kejadian: ekspor manual portal DIBI (jalur B, belum diverifikasi BNPB).
 
-Definisi audit: kejadian berdampak = subtipe Banjir, Banjir Bandang, Banjir dan Tanah Longsor, Banjir Genangan dengan rumah rusak ringan + sedang + berat ≥ 5; digabung per kab/kota menjadi episode bila jaraknya ≤ 7 hari. Banjir Rob dikeluarkan (sensitivitas di bawah).
+Definisi audit: kejadian berdampak = subtipe Banjir, Banjir Bandang, Banjir dan Tanah Longsor, Banjir Genangan yang memenuhi ambang batas kejadian bencana Juklak BNPB 2023 butir a–c: meninggal ≥ 1, atau luka + menderita/mengungsi ≥ 50 orang, atau rumah rusak (ringan + sedang + berat) + fasilitas publik rusak (pendidikan, ibadat, kesehatan, kantor) ≥ 5 unit (deviasi 29 Nov 2026; definisi pertama: rumah rusak ≥ 5); digabung per kab/kota menjadi episode bila jaraknya ≤ 7 hari. Banjir Rob dikeluarkan (sensitivitas di bawah).
 
 ## Hasil gerbang
 
 | Kriteria | Nilai | Status |
 |---|---|---|
-| Jumlah kab/kota memenuhi (≥ 5 episode dev) | 46 (ambang ≥ 50) | **gagal** |
-| Kab/kota memenuhi per kelompok pulau | Bali-Nusa Tenggara 3, Jawa 20, Kalimantan-Sulawesi 7, Maluku-Papua 1, Sumatra 15 (ambang ≥ 3 tiap kelompok) | **gagal** |
-| Episode berdampak data latih (kab/kota memenuhi) | 363 (ambang ≥ 500) | **gagal** |
-| Perkiraan episode uji = laju dev × 3 | 121 (ambang ≥ 190) | **gagal** |
+| Jumlah kab/kota memenuhi (≥ 5 episode dev) | 332 (ambang ≥ 50) | **lulus** |
+| Kab/kota memenuhi per kelompok pulau | Bali-Nusa Tenggara 18, Jawa 94, Kalimantan-Sulawesi 101, Maluku-Papua 18, Sumatra 101 (ambang ≥ 3 tiap kelompok) | **lulus** |
+| Episode berdampak data latih (kab/kota memenuhi) | 4529 (ambang ≥ 500) | **lulus** |
+| Perkiraan episode uji = laju dev × 3 | 1510 (ambang ≥ 190) | **lulus** |
 | Kelengkapan dampak minimal (≥ 1 kolom dampak > 0) | 95.1% (ambang ≥ 70%) | **lulus** |
 | Kestabilan pelaporan: tahun dengan % semua-dampak-0 > 2× median | 1 tahun [2015] (median 4.6%, batas 9.3%; no-go bila > 2) | **lulus** |
-| AUC akumulasi 3 hari maks [t−3, t] | 0.787 (ambang ≥ 0.65) | **lulus** |
+| AUC akumulasi 3 hari maks [t−3, t] | 0.800 (ambang ≥ 0.65) | **lulus** |
 | Selisih total tahunan vs Buku Data Bencana (±5%) | Buku Data belum diunduh | **belum dinilai** |
 
 ## Konsistensi tanggal dan kode
@@ -66,28 +66,32 @@ Jumlah baris kejadian: 9543. `terisi_%` = sel tidak kosong; `bukan_nol_%` = sel 
 
 | Kelompok pulau | Kab/kota | Memenuhi (≥ 5 episode) | Episode dev |
 |---|---|---|---|
-| Bali-Nusa Tenggara | 41 | 3 | 77 |
-| Jawa | 119 | 20 | 302 |
-| Kalimantan-Sulawesi | 137 | 7 | 191 |
-| Maluku-Papua | 63 | 1 | 56 |
-| Sumatra | 154 | 15 | 253 |
-| **Total** | 514 | 46 | 879 |
+| Bali-Nusa Tenggara | 41 | 18 | 268 |
+| Jawa | 119 | 94 | 1701 |
+| Kalimantan-Sulawesi | 137 | 101 | 1333 |
+| Maluku-Papua | 63 | 18 | 200 |
+| Sumatra | 154 | 101 | 1347 |
+| **Total** | 514 | 332 | 4849 |
 
-Rincian blok gabungan (deviasi 29 Nov 2026): Kalimantan 56 kab/kota, 0 memenuhi, 29 episode; Sulawesi 81 kab/kota, 7 memenuhi, 162 episode.
+Rincian blok gabungan (deviasi 29 Nov 2026): Kalimantan 56 kab/kota, 46 memenuhi, 638 episode; Sulawesi 81 kab/kota, 55 memenuhi, 695 episode.
 
-Episode berdampak semua kab/kota: 879 (perkiraan uji dari semua kab/kota: 293). Dengan Banjir Rob: 908.
+Kejadian banjir dev memenuhi butir a (meninggal): 5.4%, b (orang): 57.7%, c (bangunan): 11.4%, minimal satu: 63.4%.
+
+Pembanding definisi pertama (rumah rusak ≥ 5): 879 episode semua kab/kota, 46 kab/kota memenuhi.
+
+Episode berdampak semua kab/kota: 4849 (perkiraan uji dari semua kab/kota: 1616). Dengan Banjir Rob: 4963.
 
 ## Hujan dan kejadian
 
-AUC utama (semua kab/kota, hari kejadian berdampak vs hari lain): 0.787; 928 hari positif dari 1689518 kab/kota-hari.
+AUC utama (semua kab/kota, hari kejadian berdampak vs hari lain): 0.800; 5917 hari positif dari 1689518 kab/kota-hari.
 
-- Hari mulai episode sebagai positif: 0.788 (879 positif)
-- Hanya kab/kota memenuhi: 0.781
-- Bali-Nusa Tenggara: 0.902
-- Jawa: 0.792
-- Kalimantan-Sulawesi: 0.746
-- Maluku-Papua: 0.819
-- Sumatra: 0.773
+- Hari mulai episode sebagai positif: 0.795 (4849 positif)
+- Hanya kab/kota memenuhi: 0.803
+- Bali-Nusa Tenggara: 0.843
+- Jawa: 0.813
+- Kalimantan-Sulawesi: 0.789
+- Maluku-Papua: 0.780
+- Sumatra: 0.798
 
 Catatan: hari IMERG = 07.00–07.00 WIB, tanggal DIBI = tanggal lokal; jendela [t−3, t] memuat hujan hari t yang sebagian jatuh sesudah kejadian. Hari di sekitar kejadian ikut sebagai negatif (konservatif).
 
@@ -95,4 +99,4 @@ Catatan: hari IMERG = 07.00–07.00 WIB, tanggal DIBI = tanggal lokal; jendela [
 
 ## Kesimpulan otomatis
 
-Ada kriteria yang **gagal**; ikuti urutan perubahan di gerbang (wilayah → definisi dampak → rentang tahun → peril) dan catat di `docs/deviation_log.md`. Keputusan go/no-go final menunggu cek Buku Data Bencana.
+Semua kriteria yang bisa dinilai **lulus**. Keputusan go/no-go final menunggu cek Buku Data Bencana.
