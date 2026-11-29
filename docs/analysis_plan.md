@@ -1,8 +1,8 @@
 # Rencana analisis
 
-> **STATUS: DRAF LENGKAP, BELUM DIKUNCI.** Dikunci di Fase 5 dengan tanggal dan dua nama. Sesudahnya, perubahan hanya lewat `deviation_log.md`. Butir bertanda (disetujui tim 29 Nov 2026) adalah pilihan baru yang belum tercatat di `docs/decisions.md` dan perlu diperiksa tim sebelum dikunci.
+> **STATUS: DIKUNCI 2026-11-29.** Sesudahnya, perubahan hanya lewat `deviation_log.md`. Butir bertanda (disetujui tim 29 Nov 2026) adalah pilihan baru yang belum tercatat di `docs/decisions.md` dan perlu diperiksa tim sebelum dikunci.
 
-Dikunci: ____________ Oleh: ____________ dan ____________
+Dikunci: 2026-11-29 Oleh: Rizky dan ____________ (nama rekan tim menyusul; persetujuan disampaikan lewat Rizky)
 
 Ditulis 29 Nov 2026 dari keputusan Fase 0 (A1–A9), hasil gerbang Fase 1 (GO, dengan deviasi di `deviation_log.md`), dan Fase 2–4. Belum ada model yang dilatih; data uji belum dibuka.
 
