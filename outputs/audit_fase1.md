@@ -9,7 +9,7 @@ Definisi audit: kejadian berdampak = subtipe Banjir, Banjir Bandang, Banjir dan 
 | Kriteria | Nilai | Status |
 |---|---|---|
 | Jumlah kab/kota memenuhi (≥ 5 episode dev) | 332 (ambang ≥ 50) | **lulus** |
-| Kab/kota memenuhi per kelompok pulau | Bali-Nusa Tenggara 18, Jawa 94, Kalimantan-Sulawesi 101, Maluku-Papua 18, Sumatra 101 (ambang ≥ 3 tiap kelompok) | **lulus** |
+| Kab/kota memenuhi per kelompok pulau | Bali-Nusa Tenggara 18, Jawa 94, Kalimantan 46, Maluku-Papua 18, Sulawesi 55, Sumatra 101 (ambang ≥ 3 tiap kelompok) | **lulus** |
 | Episode berdampak data latih (kab/kota memenuhi) | 4529 (ambang ≥ 500) | **lulus** |
 | Perkiraan episode uji = laju dev × 3 | 1510 (ambang ≥ 190) | **lulus** |
 | Kelengkapan dampak minimal (≥ 1 kolom dampak > 0) | 95.1% (ambang ≥ 70%) | **lulus** |
@@ -68,12 +68,11 @@ Jumlah baris kejadian: 9543. `terisi_%` = sel tidak kosong; `bukan_nol_%` = sel 
 |---|---|---|---|
 | Bali-Nusa Tenggara | 41 | 18 | 268 |
 | Jawa | 119 | 94 | 1701 |
-| Kalimantan-Sulawesi | 137 | 101 | 1333 |
+| Kalimantan | 56 | 46 | 638 |
 | Maluku-Papua | 63 | 18 | 200 |
+| Sulawesi | 81 | 55 | 695 |
 | Sumatra | 154 | 101 | 1347 |
 | **Total** | 514 | 332 | 4849 |
-
-Rincian blok gabungan (deviasi 29 Nov 2026): Kalimantan 56 kab/kota, 46 memenuhi, 638 episode; Sulawesi 81 kab/kota, 55 memenuhi, 695 episode.
 
 Kejadian banjir dev memenuhi butir a (meninggal): 5.4%, b (orang): 57.7%, c (bangunan): 11.4%, minimal satu: 63.4%.
 
@@ -89,8 +88,9 @@ AUC utama (semua kab/kota, hari kejadian berdampak vs hari lain): 0.800; 5917 ha
 - Hanya kab/kota memenuhi: 0.803
 - Bali-Nusa Tenggara: 0.843
 - Jawa: 0.813
-- Kalimantan-Sulawesi: 0.789
+- Kalimantan: 0.801
 - Maluku-Papua: 0.780
+- Sulawesi: 0.779
 - Sumatra: 0.798
 
 Catatan: hari IMERG = 07.00–07.00 WIB, tanggal DIBI = tanggal lokal; jendela [t−3, t] memuat hujan hari t yang sebagian jatuh sesudah kejadian. Hari di sekitar kejadian ikut sebagai negatif (konservatif).

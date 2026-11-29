@@ -253,10 +253,6 @@ def main() -> None:
         L.append(f"| {g} | {int(r['kabkota'])} | {int(r['memenuhi'])} | {int(r['episode_dev'])} |")
     L.append(f"| **Total** | {int(per_pulau['kabkota'].sum())} | {int(per_pulau['memenuhi'].sum())} | {int(per_pulau['episode_dev'].sum())} |")
     L.append("")
-    kal = per_kab[per_kab["kode_kab"].str[0] == "6"]
-    sul = per_kab[per_kab["kode_kab"].str[0] == "7"]
-    L.append(f"Rincian blok gabungan (deviasi 29 Nov 2026): Kalimantan {len(kal)} kab/kota, {int(kal['memenuhi'].sum())} memenuhi, {int(kal['episode_dev'].sum())} episode; Sulawesi {len(sul)} kab/kota, {int(sul['memenuhi'].sum())} memenuhi, {int(sul['episode_dev'].sum())} episode.")
-    L.append("")
     L.append(f"Kejadian banjir dev memenuhi butir a (meninggal): {100*krit['a_meninggal'].mean():.1f}%, b (orang): {100*krit['b_orang'].mean():.1f}%, c (bangunan): {100*krit['c_bangunan'].mean():.1f}%, minimal satu: {100*krit.any(axis=1).mean():.1f}%.")
     L.append("")
     L.append(f"Pembanding definisi pertama (rumah rusak ≥ {MIN_RUMAH_RUSAK_LAMA}): {len(ep_lama)} episode semua kab/kota, {int((ep_lama.groupby('kode_kab').size() >= MIN_EPISODE_PER_KAB).sum())} kab/kota memenuhi.")
