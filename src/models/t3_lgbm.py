@@ -86,3 +86,20 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# Konfigurasi tetap untuk spatial CV dan sensitivitas: pilihan mayoritas tuning LOYO
+# (outputs/tables/t3_tuning.csv: num_leaves 63, learning_rate 0,03, min_child_samples 100,
+# median iterasi ±100). Dicatat di log eksperimen; tidak dituning ulang per skenario.
+PARAM_TETAP = dict(num_leaves=63, learning_rate=0.03, min_child_samples=100)
+POHON_TETAP = 100
+
+
+def oof_tetap(x: pd.DataFrame, kolom_lipatan: str = "tahun") -> pd.Series:
+    """Skor out-of-fold dengan konfigurasi tetap; lipatan = nilai unik `kolom_lipatan`."""
+    skor = pd.Series(np.nan, index=x.index)
+    for g in sorted(x[kolom_lipatan].unique()):
+        msk = x[kolom_lipatan] == g
+        m = latih(x[~msk], PARAM_TETAP, POHON_TETAP)
+        skor[msk] = m.predict(x.loc[msk, FITUR])
+    return skor

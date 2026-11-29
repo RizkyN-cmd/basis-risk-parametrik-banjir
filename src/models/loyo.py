@@ -36,25 +36,48 @@ C_LEBAR = 2.0   # T2-B, A1
 LOG = AKAR / "outputs" / "log_eksperimen.csv"
 
 
+class Konfig:
+    """Pengaturan analisis utama; diubah hanya oleh skrip sensitivitas (analysis_plan butir 13)."""
+    definisi = "utama"
+    d_episode = 7          # D penggabungan episode (data episode_dev)
+    d_jeda = 7             # masa jeda pemicu
+    jendela = (3, 0)
+    min_episode = 5        # kab/kota analisis utama; 0 = semua 514
+    seragam = False        # anggaran seragam = λ̄
+    tanpa_batas = False
+    c_lebar = 2.0
+
+
+K = Konfig()
+
+
 # ---------- data ----------
-def muat_data(definisi: str = "utama", d: int = 7) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
+def muat_data() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     ep = pd.read_parquet(INTERIM / "episode_dev.parquet")
-    ep = ep[(ep["definisi"] == definisi) & (ep["D"] == d)].copy()
-    per_kab = ep.groupby("kode_kab").size()
-    kab = sorted(per_kab[per_kab >= 5].index)
+    ep = ep[(ep["definisi"] == K.definisi) & (ep["D"] == K.d_episode)].copy()
+    if K.min_episode > 0:
+        # populasi analisis utama selalu dari definisi utama, D = 7 (analysis_plan butir 4)
+        ep_u = pd.read_parquet(INTERIM / "episode_dev.parquet")
+        per_kab = ep_u[(ep_u["definisi"] == "utama") & (ep_u["D"] == 7)].groupby("kode_kab").size()
+        kab = sorted(per_kab[per_kab >= K.min_episode].index)
+    else:
+        kab = sorted(pd.read_csv(AKAR / "data" / "processed" / "kabkota.csv", dtype=str)["kode"])
     x = pd.read_parquet(INTERIM / "fitur_dev.parquet")
     x = x[x["kode_kab"].isin(kab)].sort_values(["kode_kab", "tanggal"]).reset_index(drop=True)
     x["tahun"] = x["tanggal"].dt.year
     ep = ep[ep["kode_kab"].isin(kab)].copy()
     ep["tahun"] = ep["mulai"].dt.year
-    x["y"] = label_harian(x, ep)
+    x["y"] = label_harian(x, ep, K.jendela)
     return x, ep, kab
 
 
 def anggaran_lipatan(ep: pd.DataFrame, kab: list[str], tahun_latih: list[int]):
     n = ep[ep["tahun"].isin(tahun_latih)].groupby("kode_kab").size().reindex(kab, fill_value=0)
     k, lam, z = anggaran_kredibilitas(n, len(tahun_latih))
-    return k.to_dict(), {r: batas_bayar(v) for r, v in k.items()}, lam, z
+    if K.seragam:
+        k = pd.Series(lam, index=k.index)
+    batas = {r: (None if K.tanpa_batas else batas_bayar(v)) for r, v in k.items()}
+    return k.to_dict(), batas, lam, z
 
 
 def ambang_per_kab(x: pd.DataFrame, kolom: str, k: dict, batas: dict, n_tahun: int,
@@ -62,7 +85,7 @@ def ambang_per_kab(x: pd.DataFrame, kolom: str, k: dict, batas: dict, n_tahun: i
     tau = {}
     for kode, g in x.groupby("kode_kab", sort=False):
         tau[kode] = kalibrasi_ambang(g["tanggal"].to_numpy(), g[kolom].to_numpy(), k[kode] * skala,
-                                     n_tahun, batas[kode])
+                                     n_tahun, batas[kode], d=K.d_jeda)
     return tau
 
 
@@ -108,13 +131,13 @@ def evaluasi_skor(x: pd.DataFrame, ep: pd.DataFrame, kab: list[str], kolom: str)
         xl = x[x["tahun"].isin(latih)]
         tau = ambang_per_kab(xl, kolom, k, batas, len(latih))
         xy = x[x["tahun"] == y]
-        p = pemicu_dengan_ambang(xy, kolom, tau, batas)
+        p = pemicu_dengan_ambang(xy, kolom, tau, batas, d=K.d_jeda)
         baris.append(dict(tahun=y, **_nilai_perkab(p, ep[ep["tahun"] == y], kab)))
     return baris
 
 
 def _nilai_perkab(p: pd.DataFrame, e: pd.DataFrame, kab: list[str]) -> dict:
-    e_ok, p_ok = cocokkan(p, e)
+    e_ok, p_ok = cocokkan(p, e, K.jendela)
     e = e.assign(ok=e_ok.to_numpy())
     p = p.assign(ok=p_ok.to_numpy())
     per = pd.DataFrame({"N": e.groupby("kode_kab").size(), "TP": e.groupby("kode_kab")["ok"].sum(),
@@ -124,7 +147,8 @@ def _nilai_perkab(p: pd.DataFrame, e: pd.DataFrame, kab: list[str]) -> dict:
 
 
 # ---------- T2-B ----------
-def t2b_lipatan(x: pd.DataFrame, ep: pd.DataFrame, kab: list[str], y: int, c_lebar: float = C_LEBAR):
+def t2b_lipatan(x: pd.DataFrame, ep: pd.DataFrame, kab: list[str], y: int, c_lebar: float | None = None):
+    c_lebar = K.c_lebar if c_lebar is None else c_lebar
     latih = [t for t in TAHUN_DEV if t != y]
     k, batas, lam, z = anggaran_lipatan(ep, kab, latih)
     xl = x[x["tahun"].isin(latih)].copy()
@@ -160,12 +184,12 @@ def t2b_lipatan(x: pd.DataFrame, ep: pd.DataFrame, kab: list[str], y: int, c_leb
         target = k[kode] * len(latih)
         for _ in range(40):
             mid = (lo + hi) / 2
-            n = len(hari_pemicu(t, h >= tau_mm(gl, kode, mid), batas[kode]))
+            n = len(hari_pemicu(t, h >= tau_mm(gl, kode, mid), batas[kode], K.d_jeda))
             if n > target:
                 lo = mid
             else:
                 hi = mid
-        cand = [(abs(len(hari_pemicu(t, h >= tau_mm(gl, kode, s), batas[kode])) - target), -s, s) for s in (lo, hi)]
+        cand = [(abs(len(hari_pemicu(t, h >= tau_mm(gl, kode, s), batas[kode], K.d_jeda)) - target), -s, s) for s in (lo, hi)]
         s_best = min(cand)[2]
         gy = xy[xy["kode_kab"] == kode]
         keluar_tau.append(pd.Series(tau_mm(gy, kode, s_best), index=gy.index))
@@ -175,7 +199,7 @@ def t2b_lipatan(x: pd.DataFrame, ep: pd.DataFrame, kab: list[str], y: int, c_leb
                 tabel.append(dict(tahun=y, kode_kab=kode, musim_hujan=mm_, kondisi_awal=aa,
                                   ambang_mm=float(tau_mm(dd, kode, s_best)[0])))
     xy["tau"] = pd.concat(keluar_tau)
-    p = pemicu_dengan_ambang(xy[["kode_kab", "tanggal", "h3", "tau"]], "h3", {}, batas)
+    p = pemicu_dengan_ambang(xy[["kode_kab", "tanggal", "h3", "tau"]], "h3", {}, batas, d=K.d_jeda)
     return _nilai_perkab(p, ep[ep["tahun"] == y], kab), pd.DataFrame(tabel), (b0, b1, bm, ba1, ba2)
 
 
@@ -187,13 +211,13 @@ def acak_oracle(ep: pd.DataFrame, kab: list[str], ulangan: int = 1000) -> tuple[
         latih = [t for t in TAHUN_DEV if t != y]
         k, batas, _, _ = anggaran_lipatan(ep, kab, latih)
         e = ep[ep["tahun"] == y]
-        w = (e["akhir"] - e["mulai"]).dt.days + 4          # panjang jendela [mulai − 3, akhir]
+        w = (e["akhir"] - e["mulai"]).dt.days + K.jendela[0] + K.jendela[1] + 1   # panjang jendela pencocokan
         hari_tahun = 366 if calendar.isleap(y) else 365
         kk = e["kode_kab"].map(k).to_numpy()
         p_list.append(1 - np.exp(-kk * w.to_numpy() / hari_tahun))   # pemicu Poisson(k_r) seragam dalam tahun
         n_tot += len(e)
         per = e.groupby("kode_kab").size()
-        oracle_tp += int(sum(min(n, batas[r], max(1, round(k[r]))) if round(k[r]) > 0 else min(n, 1) for r, n in per.items()))
+        oracle_tp += int(sum(min(n, max(1, round(k[r]))) for r, n in per.items()))
     p = np.concatenate(p_list)
     sim = rng.random((ulangan, len(p))) < p
     missed = 1 - sim.sum(axis=1) / n_tot

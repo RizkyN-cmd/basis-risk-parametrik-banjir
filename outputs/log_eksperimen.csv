@@ -8,3 +8,4 @@ waktu,model,rincian
 2026-11-29T21:30:08,Regresi logistik,"C terpilih per lipatan {2015: 0.1, 2017: 0.1, 2018: 0.01, 2019: 0.1, 2020: 0.1, 2021: 0.01, 2022: 0.1}"
 2026-11-29T21:30:08,T2-B,"koefisien (b0, b1 log1p h3, musim, awal normal, awal basah) per lipatan {2015: [-6.956, 0.889, -0.023, 0.466, 0.809], 2017: [-7.128, 0.907, -0.076, 0.583, 0.929], 2018: [-7.01, 0.893, -0.065, 0.498, 0.841], 2019: [-6.992, 0.901, -0.086, 0.46, 0.798], 2020: [-7.206, 0.901, -0.08, 0.607, 0.957], 2021: [-7.238, 0.901, -0.117, 0.596, 0.942], 2022: [-7.361, 0.928, 0.006, 0.502, 0.894]}"
 2026-11-29T21:30:08,ringkasan LOYO,"312 kab/kota, 3830 episode, 472 detik"
+2026-11-29T21:35:20,spatial CV + H3,"leave-one-island-group-out; T2-B tidak dijalankan; LR C=0,1; T3 konfigurasi tetap; Z=0, k=λ̄ kelompok latih"
