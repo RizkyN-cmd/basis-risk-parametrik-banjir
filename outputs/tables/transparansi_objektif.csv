@@ -1,0 +1,5 @@
+model,angka_ambang_di_kontrak,parameter_model_lain,klausul_khusus_model,catatan
+T1 hujan 3 hari,312,0,2,definisi h3; bayar bila h3 >= ambang kab/kota
+T2-B ambang adaptif,1872,5,4,definisi h3; definisi musim; definisi kondisi awal + batas tersil per kab/kota; tabel 6 ambang
+Regresi logistik,312,16,3,definisi 5 variabel; rumus logistik (6 koefisien + 10 konstanta standardisasi); ambang skor
+T3 LightGBM,312,12500,1,merujuk berkas model: 100 pohon; 6.200 percabangan; 6.300 nilai daun
